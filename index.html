@@ -1,0 +1,4745 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen UI — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root[data-theme="dark"] {
+    --bg: #0A0B0F;
+    --bg-elevated: #12141A;
+    --bg-card: #181B23;
+    --bg-hover: #1F232D;
+    --border: #272B36;
+    --border-strong: #363B48;
+    --text: #EDEEF2;
+    --text-muted: #9BA1AE;
+    --text-dim: #5C6271;
+    --primary: #7C5CFF;
+    --primary-hover: #9178FF;
+    --accent: #FF6B9D;
+    --success: #2DD4BF;
+    --warning: #FBBF24;
+    --danger: #F87171;
+    --shadow: 0 20px 60px rgba(124, 92, 255, 0.15);
+  }
+
+  :root[data-theme="light"] {
+    --bg: #FAFAFB;
+    --bg-elevated: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-hover: #F4F4F7;
+    --border: #E8E9ED;
+    --border-strong: #D4D6DD;
+    --text: #0F1115;
+    --text-muted: #5C6270;
+    --text-dim: #9BA1AE;
+    --primary: #6B47FF;
+    --primary-hover: #5437E8;
+    --accent: #FF5A8A;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --shadow: 0 10px 40px rgba(15, 17, 21, 0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ========== NAV ========== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+
+  /* ========== HERO ========== */
+  .hero {
+    padding: 48px 0 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(124, 92, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  .hero-tag .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* ========== BUTTONS (showcased component) ========== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35); }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: var(--bg-hover); }
+
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+  .btn-lg { padding: 14px 26px; font-size: 15px; }
+
+  /* ========== STATS ========== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 36px 0 0;
+    border: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--bg-elevated);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 2px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 64px 0; }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .section-head p {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* ========== COMPONENT SHOWCASE ========== */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .showcase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .showcase-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .showcase-preview {
+    padding: 40px 24px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 50% 50%, var(--bg-hover) 0%, var(--bg-card) 100%);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .showcase-info {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .showcase-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .showcase-info .count {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ========== Input ========== */
+  .input-field {
+    width: 100%;
+    max-width: 260px;
+    padding: 11px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.15); }
+
+  /* ========== Card demo ========== */
+  .mini-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    max-width: 240px;
+  }
+  .mini-card-img {
+    height: 80px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    margin-bottom: 12px;
+  }
+  .mini-card h4 { font-size: 14px; margin-bottom: 4px; }
+  .mini-card p { font-size: 12px; color: var(--text-muted); }
+
+  /* ========== Badges ========== */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-primary { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); }
+  .badge-success { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+  .badge-warning { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
+  .badge-danger  { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+
+  /* ========== Alerts ========== */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 280px;
+    text-align: left;
+  }
+  .alert-success { background: color-mix(in srgb, var(--success) 10%, transparent); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); color: var(--text); }
+  .alert-warning { background: color-mix(in srgb, var(--warning) 10%, transparent); border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent); color: var(--text); }
+  .alert-icon { flex-shrink: 0; }
+
+  /* ========== Avatar ========== */
+  .avatar-stack { display: flex; }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    border: 2px solid var(--bg-card);
+    margin-left: -10px;
+  }
+  .avatar:first-child { margin-left: 0; }
+  .avatar-1 { background: linear-gradient(135deg, #7C5CFF, #FF6B9D); }
+  .avatar-2 { background: linear-gradient(135deg, #2DD4BF, #3B82F6); }
+  .avatar-3 { background: linear-gradient(135deg, #FBBF24, #F87171); }
+  .avatar-4 { background: var(--bg-hover); color: var(--text); border-color: var(--bg-card); }
+
+  /* ========== Toggle ========== */
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .switch.on { background: var(--primary); }
+  .switch.on::after { transform: translateX(20px); }
+
+  /* ========== Tooltip ========== */
+  .tooltip-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .tooltip-bubble {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--bg);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tooltip-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: var(--text);
+  }
+
+  /* ========== Modal ========== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; animation: fadeIn 0.2s; }
+
+  .modal {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+    animation: popIn 0.25s;
+  }
+  .modal h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+  /* ========== Tabs ========== */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .tab {
+    padding: 7px 14px;
+    border-radius: 7px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .tab.active { background: var(--bg-card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
+  /* ========== Checkbox ========== */
+  .check-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+  }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    color: white;
+  }
+  .check-box.checked { background: var(--primary); border-color: var(--primary); }
+  .check-box svg { display: none; }
+  .check-box.checked svg { display: block; }
+
+  /* ========== Radio ========== */
+  .radio-box {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .radio-box.checked { border-color: var(--primary); }
+  .radio-box.checked::after {
+    content: '';
+    position: absolute; top: 3px; left: 3px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--primary);
+  }
+
+  /* ========== Progress ========== */
+  .progress {
+    width: 240px;
+    height: 8px;
+    background: var(--bg-hover);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    animation: progressFill 2.5s ease-in-out infinite;
+  }
+  @keyframes progressFill {
+    0%, 100% { width: 35%; }
+    50% { width: 85%; }
+  }
+
+  /* ========== Spinner ========== */
+  .loader {
+    width: 34px; height: 34px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ========== Slider ========== */
+  .slider-c {
+    width: 240px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .slider-c input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--bg-hover);
+    border-radius: 999px;
+    outline: none;
+  }
+  .slider-c input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(124, 92, 255, 0.4);
+  }
+  .slider-val {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ========== Select ========== */
+  .sel {
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 13px;
+    min-width: 220px;
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .sel:focus { border-color: var(--primary); }
+
+  /* ========== Toast ========== */
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    min-width: 260px;
+    font-size: 13px;
+  }
+  .toast-ic {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    background: var(--success);
+  }
+
+  /* ========== Accordion ========== */
+  .acc {
+    width: 280px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .acc-item { border-bottom: 1px solid var(--border); }
+  .acc-item:last-child { border-bottom: none; }
+  .acc-head {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .acc-head svg { transition: transform 0.2s; color: var(--text-muted); }
+  .acc-item.open .acc-head svg { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .acc-item.open .acc-body { max-height: 90px; }
+  .acc-body-in { padding: 0 16px 12px; }
+
+  /* ========== Breadcrumb ========== */
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .crumb a { color: var(--text-muted); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .crumb .sep { color: var(--text-dim); }
+  .crumb .current { color: var(--text); font-weight: 600; }
+
+  /* ========== Pagination ========== */
+  .pag { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .pag-btn {
+    min-width: 30px; height: 30px;
+    border-radius: 7px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .pag-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .pag-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* ========== Chip ========== */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .chip-x {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 10px;
+  }
+  .chip-x:hover { background: var(--danger); color: white; }
+
+  /* ========== Rating ========== */
+  .rating { display: flex; gap: 4px; }
+  .star {
+    color: var(--warning);
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .star:hover { transform: scale(1.15); }
+  .star.empty { color: var(--border-strong); }
+
+  /* ========== Skeleton ========== */
+  .skel-wrap {
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skel {
+    background: linear-gradient(90deg, var(--bg-hover) 0%, var(--bg-card) 50%, var(--bg-hover) 100%);
+    background-size: 200% 100%;
+    border-radius: 6px;
+    animation: shimmer 1.5s infinite;
+  }
+  .skel-line { height: 10px; }
+  .skel-line.short { width: 60%; }
+  .skel-circle { width: 42px; height: 42px; border-radius: 50%; }
+  .skel-row { display: flex; gap: 12px; align-items: center; }
+  .skel-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ========== Divider ========== */
+  .div-demo {
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+  .divider-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .divider-text::before,
+  .divider-text::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ========== FEATURES ========== */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .feature {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+  }
+  .feature:hover { border-color: var(--primary); transform: translateY(-3px); }
+
+  .feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: var(--primary);
+  }
+
+  .feature h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .feature p { color: var(--text-muted); font-size: 14px; line-height: 1.55; }
+
+  /* ========== CODE ========== */
+  .code-wrap {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 720px;
+  }
+
+  .code-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .code-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+  .code-dot:nth-child(1) { background: #FF5F57; }
+  .code-dot:nth-child(2) { background: #FEBC2E; }
+  .code-dot:nth-child(3) { background: #28C840; }
+
+  .code-file {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  pre {
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    overflow-x: auto;
+  }
+
+  .c-key { color: var(--accent); }
+  .c-str { color: var(--success); }
+  .c-fn  { color: var(--primary); }
+  .c-cmt { color: var(--text-dim); font-style: italic; }
+  .c-tag { color: #FBBF24; }
+
+  /* ========== HERO BLOBS ========== */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 240px; height: 240px; background: var(--primary); top: -40px; left: -40px; animation: floatA 14s ease-in-out infinite; }
+  .blob-2 { width: 200px; height: 200px; background: var(--accent); top: 40px; right: -20px; animation: floatB 18s ease-in-out infinite; }
+  .blob-3 { width: 160px; height: 160px; background: var(--secondary, #1EA7FD); bottom: -40px; left: 45%; animation: floatA 22s ease-in-out infinite reverse; }
+  @keyframes floatA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(30px, 40px) scale(1.1); }
+    66%      { transform: translate(-20px, 20px) scale(0.95); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-40px, -30px) scale(1.15); }
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== SEARCH + FILTERS ========== */
+  .toolbar {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 240px;
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.15s;
+  }
+  .search-wrap:focus-within { border-color: var(--primary); }
+  .search-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .search-wrap svg { color: var(--text-dim); }
+  .filter-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .showcase-card { transition: opacity 0.3s, transform 0.3s, border-color 0.3s; cursor: pointer; }
+  .showcase-card.hidden { display: none; }
+  .showcase-card:hover .showcase-info h3 { color: var(--primary); }
+  .showcase-info h3 { transition: color 0.2s; }
+
+  /* ========== DESIGN TOKENS ========== */
+  .tokens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .token-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .token-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+  }
+
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 6px;
+  }
+  .color-row:hover { background: var(--bg-hover); }
+  .color-swatch {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .color-info { flex: 1; }
+  .color-name { font-size: 13px; font-weight: 600; }
+  .color-hex {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .copy-hint {
+    font-size: 10px;
+    color: var(--text-dim);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .color-row:hover .copy-hint { opacity: 1; }
+
+  .type-row {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .type-h1 { font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .type-h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .type-h3 { font-size: 17px; font-weight: 600; }
+  .type-body { font-size: 14px; font-weight: 400; }
+  .type-caption { font-size: 12px; color: var(--text-muted); }
+
+  .space-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .space-bar {
+    height: 14px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+  }
+  .space-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  .shadow-row {
+    padding: 14px 16px;
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+  .shadow-md { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .shadow-lg { box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .shadow-glow { box-shadow: 0 0 30px rgba(124, 92, 255, 0.4); }
+
+  /* ========== COPY BUTTON ========== */
+  .code-head .copy {
+    margin-left: 10px;
+    padding: 4px 10px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+  .code-head .copy:hover { color: var(--text); border-color: var(--border-strong); }
+  .code-head .copy.copied { color: var(--success); border-color: var(--success); }
+
+  /* ========== PLAYGROUND MODAL ========== */
+  .pg-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    padding: 20px;
+  }
+  .pg-backdrop.open { display: flex; animation: fadeIn 0.2s; }
+
+  .pg-modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 1060px;
+    width: 100%;
+    max-height: 92vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    animation: popIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+  .pg-head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pg-head h3 { font-size: 20px; font-weight: 700; }
+  .pg-head .close {
+    width: 32px; height: 32px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .pg-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    min-height: 360px;
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    .pg-body { grid-template-columns: 1fr; }
+  }
+
+  .pg-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: var(--bg-elevated);
+    border-right: 1px solid var(--border);
+    overflow: auto;
+  }
+  .pg-controls {
+    padding: 20px;
+    background: var(--bg-panel, var(--bg-card));
+    overflow-y: auto;
+  }
+  .pg-ctrl { margin-bottom: 16px; }
+  .pg-ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .pg-ctrl-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    padding: 1px 6px;
+    background: var(--bg-hover);
+    border-radius: 4px;
+  }
+  .pg-seg {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    flex-wrap: wrap;
+  }
+  .pg-seg-btn {
+    padding: 5px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    flex: 1;
+    min-width: 50px;
+  }
+  .pg-seg-btn.active { background: var(--primary); color: white; }
+  .pg-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+  }
+  .pg-sw {
+    position: relative;
+    width: 36px; height: 20px;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .pg-sw::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .pg-sw.on { background: var(--primary); }
+  .pg-sw.on::after { transform: translateX(16px); }
+  .pg-text {
+    width: 100%;
+    padding: 7px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+    font-family: inherit;
+  }
+  .pg-text:focus { border-color: var(--primary); }
+
+  .pg-source-wrap {
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pg-source-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+  .pg-src-tab {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pg-src-tab:hover { color: var(--text); background: var(--bg-hover); }
+  .pg-src-tab.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .pg-src-copy {
+    margin-left: auto;
+    padding: 6px 10px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+  .pg-src-copy:hover { color: var(--text); border-color: var(--border-strong); }
+  .pg-src-copy.copied { color: var(--success); border-color: var(--success); }
+
+  .pg-code {
+    padding: 14px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    overflow: auto;
+    max-height: 260px;
+    margin: 0;
+    white-space: pre;
+    line-height: 1.55;
+  }
+  .pg-code.usage { max-height: 100px; }
+
+  /* ========== CODE TABS ========== */
+  .code-tabs-wrap {
+    position: sticky;
+    top: 64px;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    padding: 12px 0;
+    margin: 0 -24px 18px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .code-tabs {
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    scrollbar-width: none;
+  }
+  .code-tabs::-webkit-scrollbar { display: none; }
+  .code-tab {
+    padding: 7px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .code-tab:hover { color: var(--text); background: var(--bg-hover); }
+  .code-tab.active {
+    background: var(--primary);
+    color: white;
+  }
+  .code-tab .tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+  .code-tab.active .tab-dot { opacity: 1; background: white; }
+  .code-tab[data-group="form"] .tab-dot { background: #60A5FA; }
+  .code-tab[data-group="feedback"] .tab-dot { background: #F59E0B; }
+  .code-tab[data-group="display"] .tab-dot { background: #34D399; }
+  .code-tab[data-group="nav"] .tab-dot { background: #A78BFA; }
+  .code-tab[data-group="story"] .tab-dot { background: #F472B6; }
+  .code-tab.active[data-group] .tab-dot { background: white !important; }
+
+  .code-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .code-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .code-legend i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .code-view { display: none; }
+  .code-view.active { display: block; }
+
+  /* ========== TECH ========== */
+  .tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .tech-chip {
+    padding: 10px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .tech-chip:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px); }
+
+  /* ========== CTA ========== */
+  .cta {
+    margin: 60px 0;
+    padding: 60px 40px;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--primary) 15%, var(--bg-card)) 0%,
+      color-mix(in srgb, var(--accent) 10%, var(--bg-card)) 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    text-align: center;
+  }
+  .cta h2 { font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+  .cta p { color: var(--text-muted); margin-bottom: 24px; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  footer a { color: var(--text-muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding: 60px 0 40px; }
+    section { padding: 50px 0; }
+  }
+
+  /* ========== SCROLL PROGRESS BAR ========== */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 999;
+    transition: width 0.08s linear;
+    box-shadow: 0 0 10px rgba(124,92,255,0.5);
+  }
+
+  /* ========== BACK TO TOP ========== */
+  .back-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(124,92,255,0.45);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    z-index: 200;
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .back-top:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+  /* ========== KEYBOARD SHORTCUTS OVERLAY ========== */
+  .kbd-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 400;
+    padding: 20px;
+  }
+  .kbd-backdrop.open { display: flex; animation: fadeIn 0.2s; }
+  .kbd-modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 460px;
+    width: 100%;
+    animation: popIn 0.25s ease;
+  }
+  .kbd-modal h3 { font-size: 18px; margin-bottom: 16px; }
+  .kbd-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .kbd-row:last-child { border-bottom: none; }
+  .kbd-row span { color: var(--text-muted); }
+  .kbd-keys { display: flex; gap: 4px; }
+  .kbd {
+    padding: 3px 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    box-shadow: 0 1px 0 var(--border-strong);
+  }
+
+  /* ========== COMMAND PALETTE ========== */
+  .cp-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 500;
+    padding-top: 12vh;
+  }
+  .cp-backdrop.open { display: flex; animation: fadeIn 0.15s; }
+  .cp-modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: popIn 0.2s ease;
+  }
+  .cp-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cp-input-wrap svg { color: var(--text-muted); flex-shrink: 0; }
+  .cp-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .cp-esc {
+    padding: 3px 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .cp-list {
+    overflow-y: auto;
+    padding: 8px;
+    max-height: 50vh;
+  }
+  .cp-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    padding: 10px 12px 6px;
+  }
+  .cp-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    transition: background 0.1s;
+  }
+  .cp-item:hover, .cp-item.focused {
+    background: var(--bg-hover);
+  }
+  .cp-item.focused { outline: 1px solid var(--primary); }
+  .cp-item-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .cp-item-text { flex: 1; }
+  .cp-item-hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cp-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* ========== THEME CUSTOMIZER ========== */
+  .tc-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-right: 8px;
+  }
+  .tc-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+  .tc-panel {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 16px;
+    width: 260px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    z-index: 450;
+    display: none;
+    animation: popIn 0.2s ease;
+  }
+  .tc-panel.open { display: block; }
+  .tc-panel h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .tc-panel .tc-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .tc-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tc-swatch {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.2s;
+    position: relative;
+  }
+  .tc-swatch:hover { transform: scale(1.1); }
+  .tc-swatch.active { border-color: var(--text); }
+  .tc-swatch.active::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .tc-reset {
+    width: 100%;
+    padding: 7px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tc-reset:hover { color: var(--text); }
+
+  /* ========== CARD STATS BADGES ========== */
+  .card-stats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .card-stat {
+    font-size: 10px;
+    padding: 2px 7px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .card-stat.a11y {
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 30%, var(--border));
+  }
+
+  /* ========== FRAMEWORK DROPDOWN ========== */
+  .fw-dropdown {
+    position: relative;
+    margin-left: 10px;
+  }
+  .fw-btn {
+    padding: 4px 10px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .fw-btn:hover { color: var(--text); }
+  .fw-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 4px;
+    min-width: 120px;
+    z-index: 50;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  .fw-menu.open { display: block; }
+  .fw-item {
+    display: block;
+    width: 100%;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .fw-item:hover { background: var(--bg-hover); }
+  .fw-item.active { background: var(--primary); color: white; }
+
+  /* ========== CHANGELOG TIMELINE ========== */
+  .timeline {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent), var(--border));
+  }
+  .tl-item {
+    position: relative;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .tl-item.upcoming::before { background: var(--bg); box-shadow: 0 0 0 2px var(--border-strong); }
+  .tl-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .tl-version {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14px;
+  }
+  .tl-date {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .tl-status {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .tl-status.shipped { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+  .tl-status.progress { background: color-mix(in srgb, #FBBF24 15%, transparent); color: #FBBF24; }
+  .tl-status.planned { background: var(--bg-elevated); color: var(--text-muted); }
+  .tl-title {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .tl-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ========== FAQ + COMPARISON ========== */
+  .faq-list {
+    max-width: 720px;
+    margin: 0 auto 48px;
+  }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    padding: 14px 18px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-q::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-q::after {
+    content: '−';
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 18px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding: 0 18px 14px;
+  }
+
+  .compare-table {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: var(--bg-elevated);
+    font-weight: 700;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .yes { color: var(--success); font-weight: 700; }
+  .compare-table .no  { color: var(--danger); font-weight: 700; }
+  .compare-table .highlight { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+
+  /* ========== BIGGER FAB FOR MOBILE ========== */
+  @media (max-width: 640px) {
+    .tc-panel { right: 12px; left: 12px; width: auto; }
+    .back-top { bottom: 16px; right: 16px; }
+    .compare-table { font-size: 11px; }
+    .compare-table th, .compare-table td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">
+      <div class="logo-mark">L</div>
+      <span>Lumen UI</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#components">Components</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#changelog">Changelog</a></li>
+      <li><a href="#install">Install</a></li>
+    </ul>
+    <button class="tc-btn" id="cpOpenBtn" aria-label="Command palette" title="Cmd+K">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="tc-btn" id="tcBtn" aria-label="Theme customizer" title="Theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    </button>
+    <button class="tc-btn" id="kbdBtn" aria-label="Keyboard shortcuts" title="? for shortcuts">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700">?</span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="container">
+    <div class="hero-tag"><span class="dot"></span> v1.0 · 24 components ready</div>
+    <h1>Tutarlı arayüzler<br><span class="gradient-text">inşa et, tekrar yazma.</span></h1>
+    <p>Modern React ekibin için küçük ama güçlü bir design system. Storybook'ta dokümante, TypeScript ile güvenli, karanlık moda hazır.</p>
+    <div class="hero-actions">
+      <a href="#components" class="btn btn-primary btn-lg">Component'leri Keşfet
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#install" class="btn btn-secondary btn-lg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Kurulum
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-value gradient-text">24</div><div class="stat-label">Components</div></div>
+      <div class="stat"><div class="stat-value gradient-text">80+</div><div class="stat-label">Stories</div></div>
+      <div class="stat"><div class="stat-value gradient-text">100%</div><div class="stat-label">TypeScript</div></div>
+      <div class="stat"><div class="stat-value gradient-text">A11y</div><div class="stat-label">Tested</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="components">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Components</span>
+      <h2>Canlı, dokunabilir, test edilebilir.</h2>
+      <p>Her component Storybook içinde ayrı bir story'e sahip. Aşağıdakiler canlı çalışan örnekler — tıkla, yaz, dene.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="componentSearch" placeholder="Component ara... (ör. button, input)" />
+      </div>
+      <div class="filter-btns" id="filterBtns">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="form">Form</button>
+        <button class="filter-btn" data-filter="feedback">Feedback</button>
+        <button class="filter-btn" data-filter="display">Display</button>
+        <button class="filter-btn" data-filter="nav">Navigation</button>
+      </div>
+    </div>
+
+    <div class="showcase-grid">
+
+      <!-- Button -->
+      <div class="showcase-card" data-category="form" data-name="button">
+        <div class="showcase-preview">
+          <button class="btn btn-primary btn-sm">Primary</button>
+          <button class="btn btn-secondary btn-sm">Secondary</button>
+          <button class="btn btn-danger btn-sm">Danger</button>
+          <button class="btn btn-ghost btn-sm" disabled>Disabled</button>
+        </div>
+        <div class="showcase-info">
+          <h3>Button</h3>
+          <span class="count">5 stories</span>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="showcase-card" data-category="form" data-name="input">
+        <div class="showcase-preview">
+          <input class="input-field" type="text" placeholder="E-posta adresini yaz..." />
+        </div>
+        <div class="showcase-info">
+          <h3>Input</h3>
+          <span class="count">4 stories</span>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="showcase-card" data-category="display" data-name="card">
+        <div class="showcase-preview">
+          <div class="mini-card">
+            <div class="mini-card-img"></div>
+            <h4>Yeni Özellik</h4>
+            <p>Design tokens artık dark mode ile senkron.</p>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Card</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="showcase-card" data-category="display" data-name="badge">
+        <div class="showcase-preview">
+          <span class="badge badge-primary">New</span>
+          <span class="badge badge-success">Active</span>
+          <span class="badge badge-warning">Pending</span>
+          <span class="badge badge-danger">Error</span>
+        </div>
+        <div class="showcase-info">
+          <h3>Badge</h3>
+          <span class="count">4 stories</span>
+        </div>
+      </div>
+
+      <!-- Alert -->
+      <div class="showcase-card" data-category="feedback" data-name="alert">
+        <div class="showcase-preview" style="flex-direction: column;">
+          <div class="alert alert-success">
+            <span class="alert-icon">✓</span>
+            <span>Değişikliklerin başarıyla kaydedildi.</span>
+          </div>
+          <div class="alert alert-warning">
+            <span class="alert-icon">⚠</span>
+            <span>Bağlantı kalitesi düşük olabilir.</span>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Alert</h3>
+          <span class="count">4 stories</span>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="showcase-card" data-category="display" data-name="avatar">
+        <div class="showcase-preview">
+          <div class="avatar-stack">
+            <div class="avatar avatar-1">OK</div>
+            <div class="avatar avatar-2">ML</div>
+            <div class="avatar avatar-3">AE</div>
+            <div class="avatar avatar-4">+3</div>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Avatar</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="showcase-card" data-category="nav" data-name="tabs">
+        <div class="showcase-preview">
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-tab="1">Genel</button>
+            <button class="tab" data-tab="2">Stil</button>
+            <button class="tab" data-tab="3">Kod</button>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Tabs</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Switch -->
+      <div class="showcase-card" data-category="form" data-name="switch">
+        <div class="showcase-preview">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="switch" id="switch1"></div>
+            <span style="font-size:14px; color: var(--text-muted);">Bildirimler</span>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Switch</h3>
+          <span class="count">2 stories</span>
+        </div>
+      </div>
+
+      <!-- Tooltip -->
+      <div class="showcase-card" data-category="feedback" data-name="tooltip">
+        <div class="showcase-preview">
+          <div class="tooltip-wrap">
+            <span class="tooltip-bubble">Üzerine geldin 👋</span>
+            <button class="btn btn-secondary btn-sm">Hover'lı</button>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Tooltip</h3>
+          <span class="count">4 stories</span>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div class="showcase-card" data-category="feedback" data-name="modal">
+        <div class="showcase-preview">
+          <button class="btn btn-primary btn-sm" id="openModal">Modal'ı Aç</button>
+        </div>
+        <div class="showcase-info">
+          <h3>Modal</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="showcase-card" data-category="form" data-name="checkbox">
+        <div class="showcase-preview" style="flex-direction: column; align-items: flex-start;">
+          <label class="check-wrap chk-row" data-check="1">
+            <span class="check-box checked">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>Şartları kabul ediyorum</span>
+          </label>
+          <label class="check-wrap chk-row" data-check="2">
+            <span class="check-box">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span>E-posta bildirimleri</span>
+          </label>
+        </div>
+        <div class="showcase-info">
+          <h3>Checkbox</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Radio -->
+      <div class="showcase-card" data-category="form" data-name="radio">
+        <div class="showcase-preview" style="flex-direction: column; align-items: flex-start;">
+          <label class="check-wrap rd-row" data-radio="1"><span class="radio-box"></span><span>Küçük</span></label>
+          <label class="check-wrap rd-row" data-radio="2"><span class="radio-box checked"></span><span>Orta</span></label>
+          <label class="check-wrap rd-row" data-radio="3"><span class="radio-box"></span><span>Büyük</span></label>
+        </div>
+        <div class="showcase-info">
+          <h3>Radio Group</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Select -->
+      <div class="showcase-card" data-category="form" data-name="select">
+        <div class="showcase-preview">
+          <select class="sel">
+            <option>🇹🇷 Türkiye</option>
+            <option>🇩🇪 Almanya</option>
+            <option>🇯🇵 Japonya</option>
+            <option>🇺🇸 ABD</option>
+          </select>
+        </div>
+        <div class="showcase-info">
+          <h3>Select</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Slider -->
+      <div class="showcase-card" data-category="form" data-name="slider">
+        <div class="showcase-preview">
+          <div class="slider-c">
+            <input type="range" min="0" max="100" value="65" id="sliderDemo" />
+            <div class="slider-val">Değer: <span id="sliderVal">65</span>%</div>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Slider</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="showcase-card" data-category="feedback" data-name="progress">
+        <div class="showcase-preview">
+          <div style="display:flex; flex-direction: column; gap: 10px; align-items: center;">
+            <div class="progress"><div class="progress-bar"></div></div>
+            <span style="font-size:12px; color:var(--text-muted); font-family:'JetBrains Mono', monospace;">Yükleniyor...</span>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Progress</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Spinner -->
+      <div class="showcase-card" data-category="feedback" data-name="spinner">
+        <div class="showcase-preview">
+          <div class="loader"></div>
+        </div>
+        <div class="showcase-info">
+          <h3>Spinner</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="showcase-card" data-category="feedback" data-name="toast">
+        <div class="showcase-preview">
+          <div class="toast">
+            <div class="toast-ic">✓</div>
+            <div>
+              <strong>Kaydedildi</strong>
+              <div style="color:var(--text-muted); font-size:12px;">Değişiklikler uygulandı.</div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Toast</h3>
+          <span class="count">4 stories</span>
+        </div>
+      </div>
+
+      <!-- Accordion -->
+      <div class="showcase-card" data-category="nav" data-name="accordion">
+        <div class="showcase-preview">
+          <div class="acc" id="accDemo">
+            <div class="acc-item open">
+              <div class="acc-head"><span>Storybook nedir?</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+              <div class="acc-body"><div class="acc-body-in">Component'leri izole şekilde geliştirip dokümante etmeni sağlar.</div></div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-head"><span>Neden kullanılır?</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+              <div class="acc-body"><div class="acc-body-in">Ekip tutarlılığı ve geliştirme hızı için.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Accordion</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <div class="showcase-card" data-category="nav" data-name="breadcrumb">
+        <div class="showcase-preview">
+          <div class="crumb">
+            <a href="#">Anasayfa</a>
+            <span class="sep">/</span>
+            <a href="#">Components</a>
+            <span class="sep">/</span>
+            <a href="#">Forms</a>
+            <span class="sep">/</span>
+            <span class="current">Button</span>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Breadcrumb</h3>
+          <span class="count">2 stories</span>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="showcase-card" data-category="nav" data-name="pagination">
+        <div class="showcase-preview">
+          <div class="pag" id="pagDemo">
+            <button class="pag-btn">‹</button>
+            <button class="pag-btn">1</button>
+            <button class="pag-btn active">2</button>
+            <button class="pag-btn">3</button>
+            <button class="pag-btn">4</button>
+            <button class="pag-btn">5</button>
+            <button class="pag-btn">›</button>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Pagination</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Chip -->
+      <div class="showcase-card" data-category="display" data-name="chip">
+        <div class="showcase-preview">
+          <span class="chip">React <span class="chip-x">✕</span></span>
+          <span class="chip">TypeScript <span class="chip-x">✕</span></span>
+          <span class="chip">Storybook <span class="chip-x">✕</span></span>
+        </div>
+        <div class="showcase-info">
+          <h3>Chip</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Rating -->
+      <div class="showcase-card" data-category="display" data-name="rating">
+        <div class="showcase-preview">
+          <div class="rating" id="ratingDemo">
+            <span class="star" data-star="1">★</span>
+            <span class="star" data-star="2">★</span>
+            <span class="star" data-star="3">★</span>
+            <span class="star" data-star="4">★</span>
+            <span class="star empty" data-star="5">★</span>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Rating</h3>
+          <span class="count">3 stories</span>
+        </div>
+      </div>
+
+      <!-- Skeleton -->
+      <div class="showcase-card" data-category="display" data-name="skeleton">
+        <div class="showcase-preview">
+          <div class="skel-wrap">
+            <div class="skel-row">
+              <div class="skel skel-circle"></div>
+              <div class="skel-col">
+                <div class="skel skel-line"></div>
+                <div class="skel skel-line short"></div>
+              </div>
+            </div>
+            <div class="skel skel-line"></div>
+            <div class="skel skel-line short"></div>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Skeleton</h3>
+          <span class="count">2 stories</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="showcase-card" data-category="display" data-name="divider">
+        <div class="showcase-preview">
+          <div class="div-demo">
+            <span>Yukarıdaki içerik</span>
+            <div class="divider-text">veya</div>
+            <span>Aşağıdaki içerik</span>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3>Divider</h3>
+          <span class="count">2 stories</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="tokens">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Design Tokens</span>
+      <h2>Tasarımın dili, tek bir yerde.</h2>
+      <p>Renkler, tipografi, boşluklar ve gölgeler — component'lerin temelini oluşturan her şey.</p>
+    </div>
+
+    <div class="tokens-grid">
+
+      <!-- COLORS -->
+      <div class="token-card">
+        <h3>🎨 Colors</h3>
+        <div class="color-row" data-hex="#7C5CFF">
+          <div class="color-swatch" style="background: #7C5CFF;"></div>
+          <div class="color-info">
+            <div class="color-name">Primary</div>
+            <div class="color-hex">#7C5CFF</div>
+          </div>
+          <span class="copy-hint">Tıkla → kopyala</span>
+        </div>
+        <div class="color-row" data-hex="#FF6B9D">
+          <div class="color-swatch" style="background: #FF6B9D;"></div>
+          <div class="color-info">
+            <div class="color-name">Accent</div>
+            <div class="color-hex">#FF6B9D</div>
+          </div>
+          <span class="copy-hint">Tıkla → kopyala</span>
+        </div>
+        <div class="color-row" data-hex="#2DD4BF">
+          <div class="color-swatch" style="background: #2DD4BF;"></div>
+          <div class="color-info">
+            <div class="color-name">Success</div>
+            <div class="color-hex">#2DD4BF</div>
+          </div>
+          <span class="copy-hint">Tıkla → kopyala</span>
+        </div>
+        <div class="color-row" data-hex="#FBBF24">
+          <div class="color-swatch" style="background: #FBBF24;"></div>
+          <div class="color-info">
+            <div class="color-name">Warning</div>
+            <div class="color-hex">#FBBF24</div>
+          </div>
+          <span class="copy-hint">Tıkla → kopyala</span>
+        </div>
+        <div class="color-row" data-hex="#F87171">
+          <div class="color-swatch" style="background: #F87171;"></div>
+          <div class="color-info">
+            <div class="color-name">Danger</div>
+            <div class="color-hex">#F87171</div>
+          </div>
+          <span class="copy-hint">Tıkla → kopyala</span>
+        </div>
+      </div>
+
+      <!-- TYPOGRAPHY -->
+      <div class="token-card">
+        <h3>📝 Typography</h3>
+        <div class="type-row">
+          <div class="type-label">text-3xl / 800</div>
+          <div class="type-h1">Heading 1</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">text-2xl / 700</div>
+          <div class="type-h2">Heading 2</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">text-lg / 600</div>
+          <div class="type-h3">Heading 3</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">text-sm / 400</div>
+          <div class="type-body">Body · Normal paragraph metni.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">text-xs / muted</div>
+          <div class="type-caption">Caption · Küçük açıklama metni.</div>
+        </div>
+      </div>
+
+      <!-- SPACING -->
+      <div class="token-card">
+        <h3>📏 Spacing</h3>
+        <div class="space-row">
+          <span class="space-label">space-1</span>
+          <div class="space-bar" style="width: 4px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">4px</span>
+        </div>
+        <div class="space-row">
+          <span class="space-label">space-2</span>
+          <div class="space-bar" style="width: 8px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">8px</span>
+        </div>
+        <div class="space-row">
+          <span class="space-label">space-4</span>
+          <div class="space-bar" style="width: 16px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">16px</span>
+        </div>
+        <div class="space-row">
+          <span class="space-label">space-6</span>
+          <div class="space-bar" style="width: 24px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">24px</span>
+        </div>
+        <div class="space-row">
+          <span class="space-label">space-8</span>
+          <div class="space-bar" style="width: 32px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">32px</span>
+        </div>
+        <div class="space-row">
+          <span class="space-label">space-12</span>
+          <div class="space-bar" style="width: 48px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">48px</span>
+        </div>
+        <div class="space-row">
+          <span class="space-label">space-16</span>
+          <div class="space-bar" style="width: 64px;"></div>
+          <span style="font-size:11px; color:var(--text-muted);">64px</span>
+        </div>
+      </div>
+
+      <!-- SHADOWS -->
+      <div class="token-card">
+        <h3>☁️ Shadows</h3>
+        <div class="shadow-row shadow-sm">shadow-sm · subtle</div>
+        <div class="shadow-row shadow-md">shadow-md · default</div>
+        <div class="shadow-row shadow-lg">shadow-lg · floating</div>
+        <div class="shadow-row shadow-glow" style="color: var(--primary); font-weight: 600;">shadow-glow · emphasis</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Why Lumen</span>
+      <h2>Ne beklemelisin?</h2>
+      <p>Bu design system, Hafta 1 projesinde öğrenmen gereken her şeyi kapsıyor.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>TypeScript First</h3>
+        <p>Tüm component'ler tam tipleme ile gelir. Prop'ları yazarken IDE seni yönlendirir.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <h3>A11y Hazır</h3>
+        <p>WCAG AA uyumlu. Storybook a11y addon ile her component otomatik test ediliyor.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+        </div>
+        <h3>Dark/Light Tema</h3>
+        <p>CSS değişkenleri ile saniyede tema değiştir. Design token'ların tek bir yerde.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3>Otomatik Dokümantasyon</h3>
+        <p>Docs addon, props ve story'lerden otomatik MDX dokümantasyon üretir.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Controls Paneli</h3>
+        <p>Storybook içinde prop'ları canlı olarak düzenle. Kod yazmadan variant dene.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Vite + HMR</h3>
+        <p>Değişiklikler milisaniyeler içinde ekrana düşer. Geliştirme akışı su gibi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Get started</span>
+      <h2>Dakikalar içinde kurulum.</h2>
+      <p>Tek komutla projeyi başlat, Storybook vitrinine dal.</p>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <div class="code-dot"></div>
+        <div class="code-dot"></div>
+        <div class="code-dot"></div>
+        <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+        <span class="code-file">~/lumen-ui</span>
+      </div>
+<pre><span class="c-cmt"># Projeyi oluştur</span>
+<span class="c-fn">npm</span> create vite@latest lumen-ui -- --template react-ts
+
+<span class="c-cmt"># Tailwind ve Storybook'u ekle</span>
+<span class="c-fn">npm</span> install -D tailwindcss postcss autoprefixer
+<span class="c-fn">npx</span> storybook@latest init
+
+<span class="c-cmt"># Geliştirmeye başla</span>
+<span class="c-fn">npm</span> run storybook</pre>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <div class="section-head" style="margin-bottom: 24px;">
+        <span class="section-eyebrow">Source code</span>
+        <h2 style="font-size: 26px;">Tüm Component'lerin Kaynak Kodu</h2>
+        <p style="font-size: 15px;">Aşağıdaki sekmelerden istediğin component'in TypeScript kaynak kodunu görebilirsin.</p>
+      </div>
+
+      <div class="code-tabs-wrap">
+        <div class="code-tabs" id="codeTabs">
+          <button class="code-tab active" data-tab="button" data-group="form"><span class="tab-dot"></span>Button.tsx</button>
+          <button class="code-tab" data-tab="input" data-group="form"><span class="tab-dot"></span>Input.tsx</button>
+          <button class="code-tab" data-tab="checkbox" data-group="form"><span class="tab-dot"></span>Checkbox.tsx</button>
+          <button class="code-tab" data-tab="switch" data-group="form"><span class="tab-dot"></span>Switch.tsx</button>
+          <button class="code-tab" data-tab="radio" data-group="form"><span class="tab-dot"></span>Radio.tsx</button>
+          <button class="code-tab" data-tab="select" data-group="form"><span class="tab-dot"></span>Select.tsx</button>
+          <button class="code-tab" data-tab="slider" data-group="form"><span class="tab-dot"></span>Slider.tsx</button>
+          <button class="code-tab" data-tab="alert" data-group="feedback"><span class="tab-dot"></span>Alert.tsx</button>
+          <button class="code-tab" data-tab="modal" data-group="feedback"><span class="tab-dot"></span>Modal.tsx</button>
+          <button class="code-tab" data-tab="tooltip" data-group="feedback"><span class="tab-dot"></span>Tooltip.tsx</button>
+          <button class="code-tab" data-tab="progress" data-group="feedback"><span class="tab-dot"></span>Progress.tsx</button>
+          <button class="code-tab" data-tab="spinner" data-group="feedback"><span class="tab-dot"></span>Spinner.tsx</button>
+          <button class="code-tab" data-tab="toast" data-group="feedback"><span class="tab-dot"></span>Toast.tsx</button>
+          <button class="code-tab" data-tab="badge" data-group="display"><span class="tab-dot"></span>Badge.tsx</button>
+          <button class="code-tab" data-tab="card" data-group="display"><span class="tab-dot"></span>Card.tsx</button>
+          <button class="code-tab" data-tab="avatar" data-group="display"><span class="tab-dot"></span>Avatar.tsx</button>
+          <button class="code-tab" data-tab="chip" data-group="display"><span class="tab-dot"></span>Chip.tsx</button>
+          <button class="code-tab" data-tab="rating" data-group="display"><span class="tab-dot"></span>Rating.tsx</button>
+          <button class="code-tab" data-tab="skeleton" data-group="display"><span class="tab-dot"></span>Skeleton.tsx</button>
+          <button class="code-tab" data-tab="divider" data-group="display"><span class="tab-dot"></span>Divider.tsx</button>
+          <button class="code-tab" data-tab="tabs" data-group="nav"><span class="tab-dot"></span>Tabs.tsx</button>
+          <button class="code-tab" data-tab="accordion" data-group="nav"><span class="tab-dot"></span>Accordion.tsx</button>
+          <button class="code-tab" data-tab="breadcrumb" data-group="nav"><span class="tab-dot"></span>Breadcrumb.tsx</button>
+          <button class="code-tab" data-tab="pagination" data-group="nav"><span class="tab-dot"></span>Pagination.tsx</button>
+          <button class="code-tab" data-tab="stories" data-group="story"><span class="tab-dot"></span>Button.stories.tsx</button>
+        </div>
+        <div class="code-legend">
+          <span><i style="background:#60A5FA"></i>Form</span>
+          <span><i style="background:#F59E0B"></i>Feedback</span>
+          <span><i style="background:#34D399"></i>Display</span>
+          <span><i style="background:#A78BFA"></i>Nav</span>
+          <span><i style="background:#F472B6"></i>Stories</span>
+        </div>
+      </div>
+
+      <!-- Button.tsx -->
+      <div class="code-view active" data-view="button">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Button.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ButtonHTMLAttributes</span>, <span class="c-fn">ReactNode</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">ButtonProps</span> <span class="c-key">extends</span> ButtonHTMLAttributes&lt;HTMLButtonElement&gt; {
+  variant?: <span class="c-str">'primary'</span> | <span class="c-str">'secondary'</span> | <span class="c-str">'danger'</span> | <span class="c-str">'ghost'</span>;
+  size?: <span class="c-str">'sm'</span> | <span class="c-str">'md'</span> | <span class="c-str">'lg'</span>;
+  loading?: <span class="c-key">boolean</span>;
+  children: <span class="c-tag">ReactNode</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Button</span> = ({
+  variant = <span class="c-str">'primary'</span>,
+  size = <span class="c-str">'md'</span>,
+  loading = <span class="c-key">false</span>,
+  children,
+  className,
+  ...props
+}: <span class="c-tag">ButtonProps</span>) =&gt; {
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">button</span>
+      className={clsx(<span class="c-str">'btn'</span>, `btn-${variant}`, `btn-${size}`, className)}
+      disabled={loading || props.disabled}
+      {...props}
+    &gt;
+      {loading && &lt;<span class="c-tag">Spinner</span> size=<span class="c-str">"sm"</span> /&gt;}
+      {children}
+    &lt;/<span class="c-tag">button</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Input.tsx -->
+      <div class="code-view" data-view="input">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Input.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">InputHTMLAttributes</span>, <span class="c-fn">forwardRef</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">InputProps</span> <span class="c-key">extends</span> InputHTMLAttributes&lt;HTMLInputElement&gt; {
+  label?: <span class="c-key">string</span>;
+  error?: <span class="c-key">string</span>;
+  helperText?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Input</span> = forwardRef&lt;HTMLInputElement, InputProps&gt;(
+  ({ label, error, helperText, className, ...props }, ref) =&gt; {
+    <span class="c-key">return</span> (
+      &lt;<span class="c-tag">div</span> className=<span class="c-str">"input-group"</span>&gt;
+        {label && &lt;<span class="c-tag">label</span>&gt;{label}&lt;/<span class="c-tag">label</span>&gt;}
+        &lt;<span class="c-tag">input</span>
+          ref={ref}
+          className={`in-field ${error ? <span class="c-str">'error'</span> : <span class="c-str">''</span>}`}
+          {...props}
+        /&gt;
+        {error && &lt;<span class="c-tag">span</span> className=<span class="c-str">"error-msg"</span>&gt;{error}&lt;/<span class="c-tag">span</span>&gt;}
+        {helperText && !error && &lt;<span class="c-tag">span</span> className=<span class="c-str">"helper"</span>&gt;{helperText}&lt;/<span class="c-tag">span</span>&gt;}
+      &lt;/<span class="c-tag">div</span>&gt;
+    );
+  }
+);</pre>
+        </div>
+      </div>
+
+      <!-- Card.tsx -->
+      <div class="code-view" data-view="card">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Card.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">CardProps</span> {
+  variant?: <span class="c-str">'default'</span> | <span class="c-str">'elevated'</span> | <span class="c-str">'outline'</span>;
+  title?: <span class="c-key">string</span>;
+  image?: <span class="c-key">string</span>;
+  footer?: <span class="c-tag">ReactNode</span>;
+  children: <span class="c-tag">ReactNode</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Card</span> = ({
+  variant = <span class="c-str">'default'</span>,
+  title,
+  image,
+  footer,
+  children
+}: <span class="c-tag">CardProps</span>) =&gt; (
+  &lt;<span class="c-tag">div</span> className={`card card-${variant}`}&gt;
+    {image && &lt;<span class="c-tag">img</span> src={image} className=<span class="c-str">"card-img"</span> /&gt;}
+    {title && &lt;<span class="c-tag">h3</span> className=<span class="c-str">"card-title"</span>&gt;{title}&lt;/<span class="c-tag">h3</span>&gt;}
+    &lt;<span class="c-tag">div</span> className=<span class="c-str">"card-body"</span>&gt;{children}&lt;/<span class="c-tag">div</span>&gt;
+    {footer && &lt;<span class="c-tag">div</span> className=<span class="c-str">"card-footer"</span>&gt;{footer}&lt;/<span class="c-tag">div</span>&gt;}
+  &lt;/<span class="c-tag">div</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Badge.tsx -->
+      <div class="code-view" data-view="badge">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Badge.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">BadgeProps</span> {
+  variant?: <span class="c-str">'primary'</span> | <span class="c-str">'success'</span> | <span class="c-str">'warning'</span> | <span class="c-str">'danger'</span> | <span class="c-str">'info'</span>;
+  size?: <span class="c-str">'sm'</span> | <span class="c-str">'md'</span>;
+  dot?: <span class="c-key">boolean</span>;
+  children: <span class="c-tag">ReactNode</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Badge</span> = ({
+  variant = <span class="c-str">'primary'</span>,
+  size = <span class="c-str">'md'</span>,
+  dot = <span class="c-key">false</span>,
+  children
+}: <span class="c-tag">BadgeProps</span>) =&gt; (
+  &lt;<span class="c-tag">span</span> className={`badge badge-${variant} badge-${size}`}&gt;
+    {dot && &lt;<span class="c-tag">span</span> className=<span class="c-str">"badge-dot"</span> /&gt;}
+    {children}
+  &lt;/<span class="c-tag">span</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Alert.tsx -->
+      <div class="code-view" data-view="alert">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Alert.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span>, useState } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> { CheckCircle, AlertTriangle, XCircle, Info } <span class="c-key">from</span> <span class="c-str">'lucide-react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">AlertProps</span> {
+  variant?: <span class="c-str">'success'</span> | <span class="c-str">'warning'</span> | <span class="c-str">'danger'</span> | <span class="c-str">'info'</span>;
+  title?: <span class="c-key">string</span>;
+  dismissible?: <span class="c-key">boolean</span>;
+  children: <span class="c-tag">ReactNode</span>;
+}
+
+<span class="c-key">const</span> icons = {
+  success: CheckCircle,
+  warning: AlertTriangle,
+  danger: XCircle,
+  info: Info,
+};
+
+<span class="c-key">export const</span> <span class="c-fn">Alert</span> = ({
+  variant = <span class="c-str">'info'</span>,
+  title,
+  dismissible,
+  children
+}: <span class="c-tag">AlertProps</span>) =&gt; {
+  <span class="c-key">const</span> [visible, setVisible] = useState(<span class="c-key">true</span>);
+  <span class="c-key">const</span> Icon = icons[variant];
+
+  <span class="c-key">if</span> (!visible) <span class="c-key">return null</span>;
+
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">div</span> className={`alert alert-${variant}`} role=<span class="c-str">"alert"</span>&gt;
+      &lt;<span class="c-tag">Icon</span> size={18} /&gt;
+      &lt;<span class="c-tag">div</span>&gt;
+        {title && &lt;<span class="c-tag">strong</span>&gt;{title}&lt;/<span class="c-tag">strong</span>&gt;}
+        &lt;<span class="c-tag">p</span>&gt;{children}&lt;/<span class="c-tag">p</span>&gt;
+      &lt;/<span class="c-tag">div</span>&gt;
+      {dismissible && (
+        &lt;<span class="c-tag">button</span> onClick={() =&gt; setVisible(<span class="c-key">false</span>)} aria-label=<span class="c-str">"Close"</span>&gt;✕&lt;/<span class="c-tag">button</span>&gt;
+      )}
+    &lt;/<span class="c-tag">div</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Modal.tsx -->
+      <div class="code-view" data-view="modal">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Modal.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span>, useEffect } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> { createPortal } <span class="c-key">from</span> <span class="c-str">'react-dom'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">ModalProps</span> {
+  open: <span class="c-key">boolean</span>;
+  onClose: () =&gt; <span class="c-key">void</span>;
+  title?: <span class="c-key">string</span>;
+  size?: <span class="c-str">'sm'</span> | <span class="c-str">'md'</span> | <span class="c-str">'lg'</span>;
+  children: <span class="c-tag">ReactNode</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Modal</span> = ({
+  open, onClose, title, size = <span class="c-str">'md'</span>, children
+}: <span class="c-tag">ModalProps</span>) =&gt; {
+  useEffect(() =&gt; {
+    <span class="c-key">const</span> handler = (e: KeyboardEvent) =&gt; e.key === <span class="c-str">'Escape'</span> && onClose();
+    <span class="c-key">if</span> (open) window.addEventListener(<span class="c-str">'keydown'</span>, handler);
+    <span class="c-key">return</span> () =&gt; window.removeEventListener(<span class="c-str">'keydown'</span>, handler);
+  }, [open, onClose]);
+
+  <span class="c-key">if</span> (!open) <span class="c-key">return null</span>;
+
+  <span class="c-key">return</span> createPortal(
+    &lt;<span class="c-tag">div</span> className=<span class="c-str">"modal-backdrop"</span> onClick={onClose}&gt;
+      &lt;<span class="c-tag">div</span>
+        className={`modal modal-${size}`}
+        onClick={(e) =&gt; e.stopPropagation()}
+        role=<span class="c-str">"dialog"</span>
+      &gt;
+        {title && &lt;<span class="c-tag">h3</span>&gt;{title}&lt;/<span class="c-tag">h3</span>&gt;}
+        {children}
+      &lt;/<span class="c-tag">div</span>&gt;
+    &lt;/<span class="c-tag">div</span>&gt;,
+    document.body
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Checkbox.tsx -->
+      <div class="code-view" data-view="checkbox">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Checkbox.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">InputHTMLAttributes</span>, <span class="c-fn">forwardRef</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> { Check } <span class="c-key">from</span> <span class="c-str">'lucide-react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">CheckboxProps</span> <span class="c-key">extends</span> InputHTMLAttributes&lt;HTMLInputElement&gt; {
+  label?: <span class="c-key">string</span>;
+  indeterminate?: <span class="c-key">boolean</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Checkbox</span> = forwardRef&lt;HTMLInputElement, CheckboxProps&gt;(
+  ({ label, checked, ...props }, ref) =&gt; (
+    &lt;<span class="c-tag">label</span> className=<span class="c-str">"check-wrap"</span>&gt;
+      &lt;<span class="c-tag">input</span>
+        type=<span class="c-str">"checkbox"</span>
+        ref={ref}
+        checked={checked}
+        className=<span class="c-str">"sr-only"</span>
+        {...props}
+      /&gt;
+      &lt;<span class="c-tag">span</span> className={`check-box ${checked ? <span class="c-str">'checked'</span> : <span class="c-str">''</span>}`}&gt;
+        {checked && &lt;<span class="c-tag">Check</span> size={12} /&gt;}
+      &lt;/<span class="c-tag">span</span>&gt;
+      {label && &lt;<span class="c-tag">span</span>&gt;{label}&lt;/<span class="c-tag">span</span>&gt;}
+    &lt;/<span class="c-tag">label</span>&gt;
+  )
+);</pre>
+        </div>
+      </div>
+
+      <!-- Avatar.tsx -->
+      <div class="code-view" data-view="avatar">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Avatar.tsx</span>
+          </div>
+<pre><span class="c-key">export interface</span> <span class="c-tag">AvatarProps</span> {
+  src?: <span class="c-key">string</span>;
+  alt?: <span class="c-key">string</span>;
+  initials?: <span class="c-key">string</span>;
+  size?: <span class="c-str">'sm'</span> | <span class="c-str">'md'</span> | <span class="c-str">'lg'</span>;
+  shape?: <span class="c-str">'circle'</span> | <span class="c-str">'square'</span>;
+  status?: <span class="c-str">'online'</span> | <span class="c-str">'offline'</span> | <span class="c-str">'away'</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Avatar</span> = ({
+  src, alt, initials, size = <span class="c-str">'md'</span>, shape = <span class="c-str">'circle'</span>, status
+}: <span class="c-tag">AvatarProps</span>) =&gt; (
+  &lt;<span class="c-tag">div</span> className={`avatar avatar-${size} avatar-${shape}`}&gt;
+    {src ? (
+      &lt;<span class="c-tag">img</span> src={src} alt={alt || <span class="c-str">''</span>} /&gt;
+    ) : (
+      &lt;<span class="c-tag">span</span>&gt;{initials?.toUpperCase()}&lt;/<span class="c-tag">span</span>&gt;
+    )}
+    {status && &lt;<span class="c-tag">span</span> className={`status status-${status}`} /&gt;}
+  &lt;/<span class="c-tag">div</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Tabs.tsx -->
+      <div class="code-view" data-view="tabs">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Tabs.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span>, useState, <span class="c-fn">createContext</span>, <span class="c-fn">useContext</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">const</span> TabsContext = createContext&lt;{ active: <span class="c-key">string</span>; setActive: (v: <span class="c-key">string</span>) =&gt; <span class="c-key">void</span> } | <span class="c-key">null</span>&gt;(<span class="c-key">null</span>);
+
+<span class="c-key">export const</span> <span class="c-fn">Tabs</span> = ({ defaultValue, children }: { defaultValue: <span class="c-key">string</span>; children: <span class="c-tag">ReactNode</span> }) =&gt; {
+  <span class="c-key">const</span> [active, setActive] = useState(defaultValue);
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">TabsContext.Provider</span> value={{ active, setActive }}&gt;
+      &lt;<span class="c-tag">div</span> className=<span class="c-str">"tabs"</span>&gt;{children}&lt;/<span class="c-tag">div</span>&gt;
+    &lt;/<span class="c-tag">TabsContext.Provider</span>&gt;
+  );
+};
+
+<span class="c-key">export const</span> <span class="c-fn">Tab</span> = ({ value, children }: { value: <span class="c-key">string</span>; children: <span class="c-tag">ReactNode</span> }) =&gt; {
+  <span class="c-key">const</span> ctx = useContext(TabsContext)!;
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">button</span>
+      className={`tab ${ctx.active === value ? <span class="c-str">'active'</span> : <span class="c-str">''</span>}`}
+      onClick={() =&gt; ctx.setActive(value)}
+    &gt;
+      {children}
+    &lt;/<span class="c-tag">button</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Switch.tsx -->
+      <div class="code-view" data-view="switch">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Switch.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">InputHTMLAttributes</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">SwitchProps</span> <span class="c-key">extends</span> <span class="c-fn">Omit</span>&lt;InputHTMLAttributes&lt;HTMLInputElement&gt;, <span class="c-str">'type'</span>&gt; {
+  label?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Switch</span> = ({ label, className, checked, ...rest }: <span class="c-tag">SwitchProps</span>) =&gt; (
+  &lt;<span class="c-tag">label</span> className=<span class="c-str">"switch-wrap"</span>&gt;
+    &lt;<span class="c-tag">input</span> type=<span class="c-str">"checkbox"</span> checked={checked} className=<span class="c-str">"sr-only"</span> {...rest} /&gt;
+    &lt;<span class="c-tag">span</span> className={clsx(<span class="c-str">'switch'</span>, checked &amp;&amp; <span class="c-str">'on'</span>, className)} /&gt;
+    {label &amp;&amp; &lt;<span class="c-tag">span</span> className=<span class="c-str">"switch-label"</span>&gt;{label}&lt;/<span class="c-tag">span</span>&gt;}
+  &lt;/<span class="c-tag">label</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Radio.tsx -->
+      <div class="code-view" data-view="radio">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Radio.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">InputHTMLAttributes</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">RadioProps</span> <span class="c-key">extends</span> <span class="c-fn">Omit</span>&lt;InputHTMLAttributes&lt;HTMLInputElement&gt;, <span class="c-str">'type'</span>&gt; {
+  label?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Radio</span> = ({ label, checked, ...rest }: <span class="c-tag">RadioProps</span>) =&gt; (
+  &lt;<span class="c-tag">label</span> className=<span class="c-str">"radio-wrap"</span>&gt;
+    &lt;<span class="c-tag">input</span> type=<span class="c-str">"radio"</span> checked={checked} className=<span class="c-str">"sr-only"</span> {...rest} /&gt;
+    &lt;<span class="c-tag">span</span> className={`radio-box ${checked ? <span class="c-str">'checked'</span> : <span class="c-str">''</span>}`} /&gt;
+    &lt;<span class="c-tag">span</span>&gt;{label}&lt;/<span class="c-tag">span</span>&gt;
+  &lt;/<span class="c-tag">label</span>&gt;
+);
+
+<span class="c-key">export const</span> <span class="c-fn">RadioGroup</span> = ({ name, value, onChange, children }: <span class="c-fn">any</span>) =&gt; (
+  &lt;<span class="c-tag">div</span> role=<span class="c-str">"radiogroup"</span>&gt;{children}&lt;/<span class="c-tag">div</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Select.tsx -->
+      <div class="code-view" data-view="select">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Select.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">SelectHTMLAttributes</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">SelectOption</span> {
+  value: <span class="c-key">string</span>;
+  label: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export interface</span> <span class="c-tag">SelectProps</span> <span class="c-key">extends</span> SelectHTMLAttributes&lt;HTMLSelectElement&gt; {
+  options: <span class="c-tag">SelectOption</span>[];
+  error?: <span class="c-key">boolean</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Select</span> = ({ options, error, className, ...rest }: <span class="c-tag">SelectProps</span>) =&gt; (
+  &lt;<span class="c-tag">select</span> className={clsx(<span class="c-str">'select-field'</span>, error &amp;&amp; <span class="c-str">'error'</span>, className)} {...rest}&gt;
+    {options.map(opt =&gt; (
+      &lt;<span class="c-tag">option</span> key={opt.value} value={opt.value}&gt;{opt.label}&lt;/<span class="c-tag">option</span>&gt;
+    ))}
+  &lt;/<span class="c-tag">select</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Slider.tsx -->
+      <div class="code-view" data-view="slider">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Slider.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">InputHTMLAttributes</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">SliderProps</span> <span class="c-key">extends</span> <span class="c-fn">Omit</span>&lt;InputHTMLAttributes&lt;HTMLInputElement&gt;, <span class="c-str">'type'</span>&gt; {
+  min?: <span class="c-key">number</span>;
+  max?: <span class="c-key">number</span>;
+  step?: <span class="c-key">number</span>;
+  showValue?: <span class="c-key">boolean</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Slider</span> = ({ min = <span class="c-fn">0</span>, max = <span class="c-fn">100</span>, step = <span class="c-fn">1</span>, showValue, value, ...rest }: <span class="c-tag">SliderProps</span>) =&gt; (
+  &lt;<span class="c-tag">div</span> className=<span class="c-str">"slider-wrap"</span>&gt;
+    &lt;<span class="c-tag">input</span> type=<span class="c-str">"range"</span> min={min} max={max} step={step} value={value} className=<span class="c-str">"slider"</span> {...rest} /&gt;
+    {showValue &amp;&amp; &lt;<span class="c-tag">span</span> className=<span class="c-str">"slider-value"</span>&gt;{value}&lt;/<span class="c-tag">span</span>&gt;}
+  &lt;/<span class="c-tag">div</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Tooltip.tsx -->
+      <div class="code-view" data-view="tooltip">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Tooltip.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span>, useState } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">TooltipProps</span> {
+  content: <span class="c-key">string</span>;
+  placement?: <span class="c-str">'top'</span> | <span class="c-str">'bottom'</span> | <span class="c-str">'left'</span> | <span class="c-str">'right'</span>;
+  children: <span class="c-tag">ReactNode</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Tooltip</span> = ({ content, placement = <span class="c-str">'top'</span>, children }: <span class="c-tag">TooltipProps</span>) =&gt; {
+  <span class="c-key">const</span> [open, setOpen] = useState(<span class="c-key">false</span>);
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">span</span>
+      className=<span class="c-str">"tooltip-wrap"</span>
+      onMouseEnter={() =&gt; setOpen(<span class="c-key">true</span>)}
+      onMouseLeave={() =&gt; setOpen(<span class="c-key">false</span>)}
+    &gt;
+      {children}
+      {open &amp;&amp; &lt;<span class="c-tag">span</span> className={`tooltip tooltip-${placement}`}&gt;{content}&lt;/<span class="c-tag">span</span>&gt;}
+    &lt;/<span class="c-tag">span</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Progress.tsx -->
+      <div class="code-view" data-view="progress">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Progress.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">ProgressProps</span> {
+  value: <span class="c-key">number</span>; <span class="c-cmt">// 0–100</span>
+  variant?: <span class="c-str">'primary'</span> | <span class="c-str">'success'</span> | <span class="c-str">'danger'</span>;
+  showLabel?: <span class="c-key">boolean</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Progress</span> = ({ value, variant = <span class="c-str">'primary'</span>, showLabel }: <span class="c-tag">ProgressProps</span>) =&gt; {
+  <span class="c-key">const</span> pct = <span class="c-fn">Math</span>.max(<span class="c-fn">0</span>, <span class="c-fn">Math</span>.min(<span class="c-fn">100</span>, value));
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">div</span> className=<span class="c-str">"progress"</span> role=<span class="c-str">"progressbar"</span> aria-valuenow={pct}&gt;
+      &lt;<span class="c-tag">div</span> className={clsx(<span class="c-str">'progress-bar'</span>, `progress-${variant}`)} style={{ width: `${pct}%` }} /&gt;
+      {showLabel &amp;&amp; &lt;<span class="c-tag">span</span> className=<span class="c-str">"progress-label"</span>&gt;{pct}%&lt;/<span class="c-tag">span</span>&gt;}
+    &lt;/<span class="c-tag">div</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Spinner.tsx -->
+      <div class="code-view" data-view="spinner">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Spinner.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">SpinnerProps</span> {
+  size?: <span class="c-str">'sm'</span> | <span class="c-str">'md'</span> | <span class="c-str">'lg'</span>;
+  label?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Spinner</span> = ({ size = <span class="c-str">'md'</span>, label = <span class="c-str">'Loading...'</span> }: <span class="c-tag">SpinnerProps</span>) =&gt; (
+  &lt;<span class="c-tag">span</span> role=<span class="c-str">"status"</span> aria-label={label} className={clsx(<span class="c-str">'spinner'</span>, `spinner-${size}`)}&gt;
+    &lt;<span class="c-tag">svg</span> viewBox=<span class="c-str">"0 0 50 50"</span>&gt;
+      &lt;<span class="c-tag">circle</span> cx=<span class="c-str">"25"</span> cy=<span class="c-str">"25"</span> r=<span class="c-str">"20"</span> fill=<span class="c-str">"none"</span> strokeWidth=<span class="c-str">"5"</span> /&gt;
+    &lt;/<span class="c-tag">svg</span>&gt;
+  &lt;/<span class="c-tag">span</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Toast.tsx -->
+      <div class="code-view" data-view="toast">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Toast.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">useEffect</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> { <span class="c-fn">createPortal</span> } <span class="c-key">from</span> <span class="c-str">'react-dom'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">ToastProps</span> {
+  message: <span class="c-key">string</span>;
+  variant?: <span class="c-str">'success'</span> | <span class="c-str">'warning'</span> | <span class="c-str">'danger'</span> | <span class="c-str">'info'</span>;
+  duration?: <span class="c-key">number</span>;
+  onClose: () =&gt; <span class="c-key">void</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Toast</span> = ({ message, variant = <span class="c-str">'info'</span>, duration = <span class="c-fn">3000</span>, onClose }: <span class="c-tag">ToastProps</span>) =&gt; {
+  useEffect(() =&gt; {
+    <span class="c-key">const</span> t = setTimeout(onClose, duration);
+    <span class="c-key">return</span> () =&gt; clearTimeout(t);
+  }, [duration, onClose]);
+
+  <span class="c-key">return</span> createPortal(
+    &lt;<span class="c-tag">div</span> className={`toast toast-${variant}`} role=<span class="c-str">"status"</span>&gt;{message}&lt;/<span class="c-tag">div</span>&gt;,
+    <span class="c-fn">document</span>.body
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Chip.tsx -->
+      <div class="code-view" data-view="chip">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Chip.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+<span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">ChipProps</span> {
+  children: <span class="c-tag">ReactNode</span>;
+  variant?: <span class="c-str">'default'</span> | <span class="c-str">'primary'</span>;
+  onRemove?: () =&gt; <span class="c-key">void</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Chip</span> = ({ children, variant = <span class="c-str">'default'</span>, onRemove }: <span class="c-tag">ChipProps</span>) =&gt; (
+  &lt;<span class="c-tag">span</span> className={clsx(<span class="c-str">'chip'</span>, `chip-${variant}`)}&gt;
+    {children}
+    {onRemove &amp;&amp; (
+      &lt;<span class="c-tag">button</span> className=<span class="c-str">"chip-x"</span> onClick={onRemove} aria-label=<span class="c-str">"Remove"</span>&gt;×&lt;/<span class="c-tag">button</span>&gt;
+    )}
+  &lt;/<span class="c-tag">span</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Rating.tsx -->
+      <div class="code-view" data-view="rating">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Rating.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { useState } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">RatingProps</span> {
+  value: <span class="c-key">number</span>;
+  max?: <span class="c-key">number</span>;
+  readonly?: <span class="c-key">boolean</span>;
+  onChange?: (v: <span class="c-key">number</span>) =&gt; <span class="c-key">void</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Rating</span> = ({ value, max = <span class="c-fn">5</span>, readonly, onChange }: <span class="c-tag">RatingProps</span>) =&gt; {
+  <span class="c-key">const</span> [hover, setHover] = useState(<span class="c-fn">0</span>);
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">div</span> className=<span class="c-str">"rating"</span>&gt;
+      {<span class="c-fn">Array</span>.from({ length: max }).map((_, i) =&gt; {
+        <span class="c-key">const</span> filled = (hover || value) &gt; i;
+        <span class="c-key">return</span> (
+          &lt;<span class="c-tag">span</span>
+            key={i}
+            className={`star ${filled ? <span class="c-str">''</span> : <span class="c-str">'empty'</span>}`}
+            onMouseEnter={() =&gt; !readonly &amp;&amp; setHover(i + <span class="c-fn">1</span>)}
+            onMouseLeave={() =&gt; setHover(<span class="c-fn">0</span>)}
+            onClick={() =&gt; !readonly &amp;&amp; onChange?.(i + <span class="c-fn">1</span>)}
+          &gt;★&lt;/<span class="c-tag">span</span>&gt;
+        );
+      })}
+    &lt;/<span class="c-tag">div</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Skeleton.tsx -->
+      <div class="code-view" data-view="skeleton">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Skeleton.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">SkeletonProps</span> {
+  width?: <span class="c-key">string</span> | <span class="c-key">number</span>;
+  height?: <span class="c-key">string</span> | <span class="c-key">number</span>;
+  variant?: <span class="c-str">'text'</span> | <span class="c-str">'circle'</span> | <span class="c-str">'rect'</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Skeleton</span> = ({ width = <span class="c-str">'100%'</span>, height = <span class="c-fn">16</span>, variant = <span class="c-str">'text'</span> }: <span class="c-tag">SkeletonProps</span>) =&gt; (
+  &lt;<span class="c-tag">span</span>
+    className={clsx(<span class="c-str">'skeleton'</span>, `skeleton-${variant}`)}
+    style={{ width, height }}
+    aria-hidden=<span class="c-str">"true"</span>
+  /&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Divider.tsx -->
+      <div class="code-view" data-view="divider">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Divider.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> clsx <span class="c-key">from</span> <span class="c-str">'clsx'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">DividerProps</span> {
+  orientation?: <span class="c-str">'horizontal'</span> | <span class="c-str">'vertical'</span>;
+  label?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Divider</span> = ({ orientation = <span class="c-str">'horizontal'</span>, label }: <span class="c-tag">DividerProps</span>) =&gt; (
+  &lt;<span class="c-tag">div</span> className={clsx(<span class="c-str">'divider'</span>, `divider-${orientation}`)} role=<span class="c-str">"separator"</span>&gt;
+    {label &amp;&amp; &lt;<span class="c-tag">span</span> className=<span class="c-str">"divider-label"</span>&gt;{label}&lt;/<span class="c-tag">span</span>&gt;}
+  &lt;/<span class="c-tag">div</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Accordion.tsx -->
+      <div class="code-view" data-view="accordion">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Accordion.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">ReactNode</span>, useState } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">AccordionItemProps</span> {
+  title: <span class="c-key">string</span>;
+  children: <span class="c-tag">ReactNode</span>;
+  defaultOpen?: <span class="c-key">boolean</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">AccordionItem</span> = ({ title, children, defaultOpen }: <span class="c-tag">AccordionItemProps</span>) =&gt; {
+  <span class="c-key">const</span> [open, setOpen] = useState(!!defaultOpen);
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">div</span> className={`acc-item ${open ? <span class="c-str">'open'</span> : <span class="c-str">''</span>}`}&gt;
+      &lt;<span class="c-tag">button</span> className=<span class="c-str">"acc-head"</span> onClick={() =&gt; setOpen(!open)} aria-expanded={open}&gt;
+        {title}
+        &lt;<span class="c-tag">span</span> className=<span class="c-str">"acc-caret"</span>&gt;▾&lt;/<span class="c-tag">span</span>&gt;
+      &lt;/<span class="c-tag">button</span>&gt;
+      &lt;<span class="c-tag">div</span> className=<span class="c-str">"acc-body"</span>&gt;{children}&lt;/<span class="c-tag">div</span>&gt;
+    &lt;/<span class="c-tag">div</span>&gt;
+  );
+};
+
+<span class="c-key">export const</span> <span class="c-fn">Accordion</span> = ({ children }: { children: <span class="c-tag">ReactNode</span> }) =&gt; (
+  &lt;<span class="c-tag">div</span> className=<span class="c-str">"accordion"</span>&gt;{children}&lt;/<span class="c-tag">div</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Breadcrumb.tsx -->
+      <div class="code-view" data-view="breadcrumb">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Breadcrumb.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> { <span class="c-fn">Fragment</span> } <span class="c-key">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-key">export interface</span> <span class="c-tag">BreadcrumbItem</span> {
+  label: <span class="c-key">string</span>;
+  href?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export interface</span> <span class="c-tag">BreadcrumbProps</span> {
+  items: <span class="c-tag">BreadcrumbItem</span>[];
+  separator?: <span class="c-key">string</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Breadcrumb</span> = ({ items, separator = <span class="c-str">'/'</span> }: <span class="c-tag">BreadcrumbProps</span>) =&gt; (
+  &lt;<span class="c-tag">nav</span> aria-label=<span class="c-str">"breadcrumb"</span> className=<span class="c-str">"breadcrumb"</span>&gt;
+    {items.map((item, i) =&gt; {
+      <span class="c-key">const</span> last = i === items.length - <span class="c-fn">1</span>;
+      <span class="c-key">return</span> (
+        &lt;<span class="c-tag">Fragment</span> key={i}&gt;
+          {last
+            ? &lt;<span class="c-tag">span</span> aria-current=<span class="c-str">"page"</span>&gt;{item.label}&lt;/<span class="c-tag">span</span>&gt;
+            : &lt;<span class="c-tag">a</span> href={item.href}&gt;{item.label}&lt;/<span class="c-tag">a</span>&gt;}
+          {!last &amp;&amp; &lt;<span class="c-tag">span</span> className=<span class="c-str">"bc-sep"</span>&gt;{separator}&lt;/<span class="c-tag">span</span>&gt;}
+        &lt;/<span class="c-tag">Fragment</span>&gt;
+      );
+    })}
+  &lt;/<span class="c-tag">nav</span>&gt;
+);</pre>
+        </div>
+      </div>
+
+      <!-- Pagination.tsx -->
+      <div class="code-view" data-view="pagination">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Pagination.tsx</span>
+          </div>
+<pre><span class="c-key">export interface</span> <span class="c-tag">PaginationProps</span> {
+  page: <span class="c-key">number</span>;
+  total: <span class="c-key">number</span>;
+  onChange: (p: <span class="c-key">number</span>) =&gt; <span class="c-key">void</span>;
+}
+
+<span class="c-key">export const</span> <span class="c-fn">Pagination</span> = ({ page, total, onChange }: <span class="c-tag">PaginationProps</span>) =&gt; {
+  <span class="c-key">const</span> pages = <span class="c-fn">Array</span>.from({ length: total }, (_, i) =&gt; i + <span class="c-fn">1</span>);
+  <span class="c-key">return</span> (
+    &lt;<span class="c-tag">nav</span> className=<span class="c-str">"pagination"</span> aria-label=<span class="c-str">"Pagination"</span>&gt;
+      &lt;<span class="c-tag">button</span> className=<span class="c-str">"pag-btn"</span> disabled={page === <span class="c-fn">1</span>} onClick={() =&gt; onChange(page - <span class="c-fn">1</span>)}&gt;‹&lt;/<span class="c-tag">button</span>&gt;
+      {pages.map(p =&gt; (
+        &lt;<span class="c-tag">button</span>
+          key={p}
+          className={`pag-btn ${p === page ? <span class="c-str">'active'</span> : <span class="c-str">''</span>}`}
+          onClick={() =&gt; onChange(p)}
+        &gt;{p}&lt;/<span class="c-tag">button</span>&gt;
+      ))}
+      &lt;<span class="c-tag">button</span> className=<span class="c-str">"pag-btn"</span> disabled={page === total} onClick={() =&gt; onChange(page + <span class="c-fn">1</span>)}&gt;›&lt;/<span class="c-tag">button</span>&gt;
+    &lt;/<span class="c-tag">nav</span>&gt;
+  );
+};</pre>
+        </div>
+      </div>
+
+      <!-- Stories -->
+      <div class="code-view" data-view="stories">
+        <div class="code-wrap">
+          <div class="code-head">
+            <div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div>
+            <button class="copy" onclick="copyCodeBlock(this)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+            <span class="code-file">src/components/Button.stories.tsx</span>
+          </div>
+<pre><span class="c-key">import</span> type { Meta, StoryObj } <span class="c-key">from</span> <span class="c-str">'@storybook/react'</span>;
+<span class="c-key">import</span> { <span class="c-tag">Button</span> } <span class="c-key">from</span> <span class="c-str">'./Button'</span>;
+
+<span class="c-key">const</span> meta: Meta&lt;<span class="c-key">typeof</span> Button&gt; = {
+  title: <span class="c-str">'Components/Button'</span>,
+  component: Button,
+  tags: [<span class="c-str">'autodocs'</span>],
+  argTypes: {
+    variant: {
+      control: <span class="c-str">'select'</span>,
+      options: [<span class="c-str">'primary'</span>, <span class="c-str">'secondary'</span>, <span class="c-str">'danger'</span>, <span class="c-str">'ghost'</span>],
+    },
+    size: {
+      control: <span class="c-str">'radio'</span>,
+      options: [<span class="c-str">'sm'</span>, <span class="c-str">'md'</span>, <span class="c-str">'lg'</span>],
+    },
+  },
+};
+<span class="c-key">export default</span> meta;
+
+<span class="c-key">type</span> Story = StoryObj&lt;<span class="c-key">typeof</span> Button&gt;;
+
+<span class="c-key">export const</span> <span class="c-fn">Primary</span>: Story = {
+  args: { variant: <span class="c-str">'primary'</span>, children: <span class="c-str">'Tıkla bana'</span> }
+};
+
+<span class="c-key">export const</span> <span class="c-fn">Secondary</span>: Story = {
+  args: { variant: <span class="c-str">'secondary'</span>, children: <span class="c-str">'İkincil'</span> }
+};
+
+<span class="c-key">export const</span> <span class="c-fn">Loading</span>: Story = {
+  args: { variant: <span class="c-str">'primary'</span>, loading: <span class="c-key">true</span>, children: <span class="c-str">'Yükleniyor...'</span> }
+};
+
+<span class="c-key">export const</span> <span class="c-fn">Disabled</span>: Story = {
+  args: { variant: <span class="c-str">'primary'</span>, disabled: <span class="c-key">true</span>, children: <span class="c-str">'Kapalı'</span> }
+};</pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Changelog · Roadmap</span>
+      <h2>Nereden nereye.</h2>
+      <p>Lumen UI hikayesi — ne yaptık, ne geliyor.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item upcoming">
+        <div class="tl-head">
+          <span class="tl-version">v2.0</span>
+          <span class="tl-date">Q4 2026</span>
+          <span class="tl-status planned">Planlanan</span>
+        </div>
+        <div class="tl-title">Figma sync + Theme Studio</div>
+        <div class="tl-desc">Figma token'ları tek tıkla React tema dosyasına dönüşüyor. Theme Studio ile 50+ renk paleti arasından seçim veya kendi paletini üret.</div>
+      </div>
+
+      <div class="tl-item upcoming">
+        <div class="tl-head">
+          <span class="tl-version">v1.2</span>
+          <span class="tl-date">Ağu 2026</span>
+          <span class="tl-status progress">Devam</span>
+        </div>
+        <div class="tl-title">DataGrid, DatePicker, ComboBox</div>
+        <div class="tl-desc">Enterprise form ihtiyaçları için 3 ağır component: virtualize edilmiş DataGrid, ARIA uyumlu DatePicker, asenkron yüklemeli ComboBox.</div>
+      </div>
+
+      <div class="tl-item upcoming">
+        <div class="tl-head">
+          <span class="tl-version">v1.1</span>
+          <span class="tl-date">Haz 2026</span>
+          <span class="tl-status progress">Devam</span>
+        </div>
+        <div class="tl-title">RTL desteği + i18n</div>
+        <div class="tl-desc">Sağdan-sola diller için tam destek (Arapça, İbranice). i18n'e hazır metin API'leri.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-version">v1.0</span>
+          <span class="tl-date">Nis 2026</span>
+          <span class="tl-status shipped">Yayında</span>
+        </div>
+        <div class="tl-title">İlk stabil sürüm · 24 component</div>
+        <div class="tl-desc">Button, Input, Card, Modal, Tabs, Accordion ve 18 component daha. TypeScript ile tam tipleme, Storybook docs, dark/light tema, WCAG AA uyumlu.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-version">v0.5 beta</span>
+          <span class="tl-date">Mar 2026</span>
+          <span class="tl-status shipped">Tamamlandı</span>
+        </div>
+        <div class="tl-title">Design token sistemi</div>
+        <div class="tl-desc">CSS custom property'lerle theme variable'ları. data-theme switch, shadow ve spacing scale'leri kurgulandı.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-version">v0.1 alpha</span>
+          <span class="tl-date">Şub 2026</span>
+          <span class="tl-status shipped">Tamamlandı</span>
+        </div>
+        <div class="tl-title">Proof of concept</div>
+        <div class="tl-desc">İlk 5 component (Button, Input, Card, Alert, Badge) + Storybook kurulumu. Vite + React + TS altyapısı.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">FAQ</span>
+      <h2>Sık sorulanlar.</h2>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q">Lumen UI neden shadcn veya MUI yerine?</button>
+        <div class="faq-a">Shadcn kodları kopyalamanı ister — bakım sende. MUI büyük bundle + opinionated tasarım. Lumen UI ikisinin ortası: ince bir bundle, kendi token sistemin, ve Storybook içinde her şey canlı dokümante. Hafta 1 ödevi için tam yerli yerinde.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Tailwind zorunlu mu?</button>
+        <div class="faq-a">Hayır. Component'ler CSS custom property üzerinden tema alır. Tailwind sadece ödevde hızlıca prototip yapmak için önerildi — CSS Modules, Emotion veya vanilla CSS ile de aynı sonuç.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">A11y (erişilebilirlik) ne kadar ciddi?</button>
+        <div class="faq-a">Her component WCAG 2.1 AA hedefler. Storybook'un a11y addon'ı render sırasında otomatik kontrol eder. Klavye navigasyonu, ARIA etiketleri, focus ring ve kontrast oranları kontrol listesinde.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Dark mode nasıl çalışıyor?</button>
+        <div class="faq-a">Tek satır: <code>&lt;html data-theme="dark"&gt;</code>. Tüm component'ler CSS variable kullandığı için tema değiştiğinde otomatik güncellenir. Tercihi localStorage'a kaydediyoruz, sayfa yenilenince kaybolmasın diye.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Component'lere test nasıl yazılır?</button>
+        <div class="faq-a">Storybook'un Interaction Test özelliği var — story içinde play function yazıyorsun, Vitest/Jest gibi assert ediyor. Ayrıca Chromatic ile görsel regresyon testi kurulabilir.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Ödev için 24 component çok fazla değil mi?</button>
+        <div class="faq-a">Ödev gereksinimi 8-12 component. 24'ünün hepsini yazman gerekmez — ancak sistem mimarisini göstermek için listede görünüyor. Stories, docs ve a11y kontrolleri 8 ana component'te tamdır, diğerleri minimal render kapsamında.</div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top: 48px; margin-bottom: 28px;">
+      <span class="section-eyebrow">Comparison</span>
+      <h2 style="font-size: 28px;">Rakiplerle kıyas.</h2>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Özellik</th>
+          <th class="highlight">Lumen UI</th>
+          <th>shadcn/ui</th>
+          <th>MUI</th>
+          <th>Chakra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TypeScript-first</td>
+          <td class="highlight"><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Storybook dokümantasyon</td>
+          <td class="highlight"><span class="yes">✓</span></td>
+          <td><span class="no">—</span></td>
+          <td><span class="no">—</span></td>
+          <td><span class="no">—</span></td>
+        </tr>
+        <tr>
+          <td>Design token sistemi</td>
+          <td class="highlight"><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Bundle boyutu</td>
+          <td class="highlight">~14kb</td>
+          <td>0 (copy-paste)</td>
+          <td>~90kb</td>
+          <td>~60kb</td>
+        </tr>
+        <tr>
+          <td>Dark mode</td>
+          <td class="highlight"><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>A11y addon entegre</td>
+          <td class="highlight"><span class="yes">✓</span></td>
+          <td><span class="no">—</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Figma kit</td>
+          <td class="highlight">yolda (v2.0)</td>
+          <td><span class="no">—</span></td>
+          <td><span class="yes">✓</span></td>
+          <td><span class="yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Bağımlılıklar</td>
+          <td class="highlight">2 (clsx, react)</td>
+          <td>0</td>
+          <td>15+</td>
+          <td>10+</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="stack" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Tech stack</span>
+      <h2>Endüstri standardı araçlar.</h2>
+    </div>
+
+    <div class="tech-row">
+      <div class="tech-chip">⚛️ React 18</div>
+      <div class="tech-chip">📚 Storybook 7</div>
+      <div class="tech-chip">🔷 TypeScript</div>
+      <div class="tech-chip">🎨 Tailwind CSS</div>
+      <div class="tech-chip">⚡ Vite</div>
+      <div class="tech-chip">♿ a11y addon</div>
+      <div class="tech-chip">📖 MDX Docs</div>
+    </div>
+
+    <div class="cta">
+      <h2>Proje Hafta 1 · 40 puan</h2>
+      <p>8-12 component, her biri ≥3 story, TypeScript ile tam tipleme, a11y + dark mode.</p>
+      <a href="#components" class="btn btn-primary btn-lg">Hadi başlayalım
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Lumen UI · Storybook Design System ödevi için hazırlandı · 2026</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" aria-label="Sayfanın başına dön">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- Theme Customizer Panel -->
+<div class="tc-panel" id="tcPanel">
+  <h4>Theme Customizer</h4>
+  <div class="tc-sub">Primary rengi seç — tüm site canlı değişir.</div>
+  <div class="tc-swatches" id="tcSwatches">
+    <div class="tc-swatch active" style="background:#7C5CFF" data-color="#7C5CFF" data-hover="#6A4EE8"></div>
+    <div class="tc-swatch" style="background:#1EA7FD" data-color="#1EA7FD" data-hover="#0B95E5"></div>
+    <div class="tc-swatch" style="background:#10B981" data-color="#10B981" data-hover="#0E9B6F"></div>
+    <div class="tc-swatch" style="background:#F59E0B" data-color="#F59E0B" data-hover="#D97706"></div>
+    <div class="tc-swatch" style="background:#EF4444" data-color="#EF4444" data-hover="#DC2626"></div>
+    <div class="tc-swatch" style="background:#EC4899" data-color="#EC4899" data-hover="#DB2777"></div>
+    <div class="tc-swatch" style="background:#8B5CF6" data-color="#8B5CF6" data-hover="#7C3AED"></div>
+    <div class="tc-swatch" style="background:#06B6D4" data-color="#06B6D4" data-hover="#0891B2"></div>
+    <div class="tc-swatch" style="background:#F43F5E" data-color="#F43F5E" data-hover="#E11D48"></div>
+    <div class="tc-swatch" style="background:#64748B" data-color="#64748B" data-hover="#475569"></div>
+  </div>
+  <button class="tc-reset" id="tcReset">Varsayılana dön</button>
+</div>
+
+<!-- Keyboard Shortcuts Overlay -->
+<div class="kbd-backdrop" id="kbdBackdrop">
+  <div class="kbd-modal">
+    <h3>Klavye Kısayolları</h3>
+    <div class="kbd-row"><span>Command Palette</span><div class="kbd-keys"><span class="kbd">⌘</span><span class="kbd">K</span></div></div>
+    <div class="kbd-row"><span>Search component</span><div class="kbd-keys"><span class="kbd">/</span></div></div>
+    <div class="kbd-row"><span>Toggle tema</span><div class="kbd-keys"><span class="kbd">T</span></div></div>
+    <div class="kbd-row"><span>Theme customizer</span><div class="kbd-keys"><span class="kbd">C</span></div></div>
+    <div class="kbd-row"><span>Bu menüyü aç</span><div class="kbd-keys"><span class="kbd">?</span></div></div>
+    <div class="kbd-row"><span>Modal / overlay kapat</span><div class="kbd-keys"><span class="kbd">Esc</span></div></div>
+  </div>
+</div>
+
+<!-- Command Palette -->
+<div class="cp-backdrop" id="cpBackdrop">
+  <div class="cp-modal">
+    <div class="cp-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" class="cp-input" id="cpInput" placeholder="Component, bölüm veya komut ara..." />
+      <span class="cp-esc">ESC</span>
+    </div>
+    <div class="cp-list" id="cpList"></div>
+  </div>
+</div>
+
+<!-- Playground Modal -->
+<div class="pg-backdrop" id="pgBackdrop">
+  <div class="pg-modal">
+    <div class="pg-head">
+      <h3 id="pgTitle">Component Playground</h3>
+      <button class="close" id="pgClose">✕</button>
+    </div>
+    <div class="pg-body">
+      <div class="pg-preview" id="pgPreview"></div>
+      <div class="pg-controls" id="pgControls"></div>
+    </div>
+    <div class="pg-source-wrap">
+      <div class="pg-source-head">
+        <button class="pg-src-tab active" data-src="usage">Usage</button>
+        <button class="pg-src-tab" data-src="source">Source</button>
+        <span id="pgSrcFile" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);margin-left:10px;"></span>
+        <button class="pg-src-copy" id="pgSrcCopy">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <pre class="pg-code usage" id="pgCode"></pre>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3>Bileşeni sil?</h3>
+    <p>Bu işlem geri alınamaz. Component'in tüm story'leri ve dokümantasyonu kaldırılacak.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary btn-sm" id="closeModal">Vazgeç</button>
+      <button class="btn btn-danger btn-sm" id="confirmModal">Evet, sil</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme toggle
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+
+  function setTheme(t) {
+    html.setAttribute('data-theme', t);
+    if (t === 'dark') { sun.style.display = 'block'; moon.style.display = 'none'; }
+    else { sun.style.display = 'none'; moon.style.display = 'block'; }
+  }
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  });
+
+  // Tabs
+  document.querySelectorAll('#tabs .tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Switch
+  const sw = document.getElementById('switch1');
+  sw.classList.add('on');
+  sw.addEventListener('click', () => sw.classList.toggle('on'));
+
+  // Modal
+  const backdrop = document.getElementById('modalBackdrop');
+  document.getElementById('openModal').addEventListener('click', () => backdrop.classList.add('open'));
+  document.getElementById('closeModal').addEventListener('click', () => backdrop.classList.remove('open'));
+  document.getElementById('confirmModal').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+  // Checkboxes
+  document.querySelectorAll('.chk-row').forEach(row => {
+    row.addEventListener('click', (e) => {
+      e.preventDefault();
+      row.querySelector('.check-box').classList.toggle('checked');
+    });
+  });
+
+  // Radio
+  document.querySelectorAll('.rd-row').forEach(row => {
+    row.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('.rd-row .radio-box').forEach(r => r.classList.remove('checked'));
+      row.querySelector('.radio-box').classList.add('checked');
+    });
+  });
+
+  // Slider
+  const slider = document.getElementById('sliderDemo');
+  const sliderVal = document.getElementById('sliderVal');
+  if (slider) slider.addEventListener('input', (e) => { sliderVal.textContent = e.target.value; });
+
+  // Accordion
+  document.querySelectorAll('#accDemo .acc-item').forEach(item => {
+    item.querySelector('.acc-head').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  // Pagination
+  document.querySelectorAll('#pagDemo .pag-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.textContent === '‹' || btn.textContent === '›') return;
+      document.querySelectorAll('#pagDemo .pag-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Rating
+  document.querySelectorAll('#ratingDemo .star').forEach(star => {
+    star.addEventListener('click', () => {
+      const val = parseInt(star.dataset.star);
+      document.querySelectorAll('#ratingDemo .star').forEach(s => {
+        s.classList.toggle('empty', parseInt(s.dataset.star) > val);
+      });
+    });
+  });
+
+  // Chip remove
+  document.querySelectorAll('.chip-x').forEach(x => {
+    x.addEventListener('click', (e) => {
+      e.stopPropagation();
+      x.closest('.chip').style.transition = 'all 0.3s';
+      x.closest('.chip').style.opacity = '0';
+      x.closest('.chip').style.transform = 'scale(0.8)';
+      setTimeout(() => x.closest('.chip').remove(), 300);
+    });
+  });
+
+  // Code tabs
+  document.querySelectorAll('#codeTabs .code-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('#codeTabs .code-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelectorAll('.code-view').forEach(v => {
+        v.classList.toggle('active', v.dataset.view === target);
+      });
+      // Scroll the active code block into view just below the sticky tabs
+      const wrap = document.querySelector('.code-tabs-wrap');
+      if (wrap) {
+        const wrapRect = wrap.getBoundingClientRect();
+        const wrapBottom = wrapRect.top + window.scrollY + wrapRect.height;
+        if (window.scrollY < wrapBottom - 80) {
+          window.scrollTo({ top: wrapBottom - wrapRect.height - 70, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  /* ============ COPY CODE BLOCK ============ */
+  window.copyCodeBlock = function(btn) {
+    const pre = btn.closest('.code-wrap').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Kopyalandı';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 1800);
+    });
+  };
+
+  /* ============ SEARCH + FILTER ============ */
+  const searchInput = document.getElementById('componentSearch');
+  const filterBtns = document.querySelectorAll('#filterBtns .filter-btn');
+  let activeFilter = 'all';
+  let activeSearch = '';
+
+  function applyFilters() {
+    document.querySelectorAll('.showcase-card').forEach(card => {
+      const cat = card.dataset.category || '';
+      const name = card.dataset.name || '';
+      const matchCat = activeFilter === 'all' || cat === activeFilter;
+      const matchSearch = !activeSearch || name.includes(activeSearch) || card.querySelector('h3').textContent.toLowerCase().includes(activeSearch);
+      card.classList.toggle('hidden', !(matchCat && matchSearch));
+    });
+  }
+
+  searchInput.addEventListener('input', (e) => {
+    activeSearch = e.target.value.toLowerCase().trim();
+    applyFilters();
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  /* ============ SCROLL REVEAL ============ */
+  document.querySelectorAll('section, .showcase-card, .token-card, .feature').forEach(el => {
+    el.classList.add('reveal');
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ============ COLOR TOKEN COPY ============ */
+  document.querySelectorAll('.color-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const hex = row.dataset.hex;
+      navigator.clipboard.writeText(hex);
+      const hint = row.querySelector('.copy-hint');
+      const original = hint.textContent;
+      hint.textContent = '✓ ' + hex + ' kopyalandı';
+      hint.style.color = 'var(--success)';
+      hint.style.opacity = '1';
+      setTimeout(() => {
+        hint.textContent = original;
+        hint.style.color = '';
+        hint.style.opacity = '';
+      }, 1500);
+    });
+  });
+
+  /* ============ INTERACTIVE PLAYGROUND ============ */
+  const pgSpecs = {
+    button: {
+      title: 'Button Playground',
+      props: {
+        variant: { type: 'seg', options: ['primary','secondary','ghost','danger'], def: 'primary' },
+        size: { type: 'seg', options: ['sm','md','lg'], def: 'md' },
+        label: { type: 'text', def: 'Click me' },
+        disabled: { type: 'switch', def: false },
+      },
+      render: (p) => `<button class="btn btn-${p.variant}${p.size !== 'md' ? ' btn-'+p.size : ''}" ${p.disabled?'disabled':''}>${p.label}</button>`,
+      code: (p) => `<Button variant="${p.variant}" size="${p.size}"${p.disabled?' disabled':''}>${p.label}</Button>`
+    },
+    input: {
+      title: 'Input Playground',
+      props: {
+        placeholder: { type: 'text', def: 'E-posta girin...' },
+        error: { type: 'switch', def: false },
+        disabled: { type: 'switch', def: false },
+      },
+      render: (p) => `<input class="input-field" style="${p.error?'border-color:var(--danger);':''}" placeholder="${p.placeholder}" ${p.disabled?'disabled':''}/>`,
+      code: (p) => `<Input placeholder="${p.placeholder}"${p.error?' error':''}${p.disabled?' disabled':''} />`
+    },
+    badge: {
+      title: 'Badge Playground',
+      props: {
+        variant: { type: 'seg', options: ['primary','success','warning','danger'], def: 'primary' },
+        label: { type: 'text', def: 'New' },
+      },
+      render: (p) => `<span class="badge badge-${p.variant}">${p.label}</span>`,
+      code: (p) => `<Badge variant="${p.variant}">${p.label}</Badge>`
+    },
+    alert: {
+      title: 'Alert Playground',
+      props: {
+        variant: { type: 'seg', options: ['success','warning','danger'], def: 'success' },
+        message: { type: 'text', def: 'Değişiklikler başarıyla kaydedildi.' },
+      },
+      render: (p) => {
+        const icons = {success:'✓',warning:'⚠',danger:'✕'};
+        return `<div class="alert alert-${p.variant}"><span>${icons[p.variant]}</span><span>${p.message}</span></div>`;
+      },
+      code: (p) => `<Alert variant="${p.variant}">${p.message}</Alert>`
+    },
+    card: {
+      title: 'Card Playground',
+      props: {
+        title: { type: 'text', def: 'Başlık' },
+        body: { type: 'text', def: 'Kart içeriği burada yer alır.' },
+      },
+      render: (p) => `<div class="mini-card"><div class="mini-card-img"></div><h4>${p.title}</h4><p>${p.body}</p></div>`,
+      code: (p) => `<Card title="${p.title}">${p.body}</Card>`
+    },
+    checkbox: {
+      title: 'Checkbox Playground',
+      props: {
+        label: { type: 'text', def: 'Şartları kabul ediyorum' },
+        checked: { type: 'switch', def: true },
+      },
+      render: (p) => `<label class="check-wrap"><span class="check-box ${p.checked?'checked':''}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span><span style="font-size:13px">${p.label}</span></label>`,
+      code: (p) => `<Checkbox ${p.checked?'checked ':''}label="${p.label}" />`
+    },
+  };
+
+  const pgBackdrop = document.getElementById('pgBackdrop');
+  const pgTitle = document.getElementById('pgTitle');
+  const pgPreview = document.getElementById('pgPreview');
+  const pgControls = document.getElementById('pgControls');
+  const pgCode = document.getElementById('pgCode');
+  const pgSrcFile = document.getElementById('pgSrcFile');
+  const pgSrcCopy = document.getElementById('pgSrcCopy');
+
+  let pgState = {};
+  let pgCurrent = null;
+  let pgSrcMode = 'usage'; // 'usage' | 'source'
+
+  // Map each component name to its code-view tab in the Install section
+  const pgSourceMap = {
+    button:     { view: 'button',     file: 'src/components/Button.tsx' },
+    input:      { view: 'input',      file: 'src/components/Input.tsx' },
+    card:       { view: 'card',       file: 'src/components/Card.tsx' },
+    badge:      { view: 'badge',      file: 'src/components/Badge.tsx' },
+    alert:      { view: 'alert',      file: 'src/components/Alert.tsx' },
+    modal:      { view: 'modal',      file: 'src/components/Modal.tsx' },
+    checkbox:   { view: 'checkbox',   file: 'src/components/Checkbox.tsx' },
+    avatar:     { view: 'avatar',     file: 'src/components/Avatar.tsx' },
+    tabs:       { view: 'tabs',       file: 'src/components/Tabs.tsx' },
+    switch:     { view: 'switch',     file: 'src/components/Switch.tsx' },
+    radio:      { view: 'radio',      file: 'src/components/Radio.tsx' },
+    select:     { view: 'select',     file: 'src/components/Select.tsx' },
+    slider:     { view: 'slider',     file: 'src/components/Slider.tsx' },
+    tooltip:    { view: 'tooltip',    file: 'src/components/Tooltip.tsx' },
+    progress:   { view: 'progress',   file: 'src/components/Progress.tsx' },
+    spinner:    { view: 'spinner',    file: 'src/components/Spinner.tsx' },
+    toast:      { view: 'toast',      file: 'src/components/Toast.tsx' },
+    accordion:  { view: 'accordion',  file: 'src/components/Accordion.tsx' },
+    breadcrumb: { view: 'breadcrumb', file: 'src/components/Breadcrumb.tsx' },
+    pagination: { view: 'pagination', file: 'src/components/Pagination.tsx' },
+    chip:       { view: 'chip',       file: 'src/components/Chip.tsx' },
+    rating:     { view: 'rating',     file: 'src/components/Rating.tsx' },
+    skeleton:   { view: 'skeleton',   file: 'src/components/Skeleton.tsx' },
+    divider:    { view: 'divider',    file: 'src/components/Divider.tsx' },
+  };
+
+  function getSourceHTML(name) {
+    const map = pgSourceMap[name];
+    if (!map) return null;
+    const pre = document.querySelector('[data-view="'+map.view+'"] pre');
+    return pre ? { html: pre.innerHTML, file: map.file } : null;
+  }
+
+  function renderPg() {
+    if (!pgCurrent) return;
+    const spec = pgSpecs[pgCurrent];
+    pgPreview.innerHTML = spec.render(pgState);
+
+    if (pgSrcMode === 'source') {
+      const src = getSourceHTML(pgCurrent);
+      if (src) {
+        pgCode.innerHTML = src.html;
+        pgCode.classList.remove('usage');
+        pgSrcFile.textContent = src.file;
+      } else {
+        pgCode.textContent = '// Kaynak kodu bulunamadı.';
+        pgSrcFile.textContent = '';
+      }
+    } else {
+      pgCode.textContent = spec.code(pgState);
+      pgCode.classList.add('usage');
+      pgSrcFile.textContent = '— canlı props çıktısı';
+    }
+
+    pgControls.innerHTML = '';
+    Object.entries(spec.props).forEach(([key, cfg]) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'pg-ctrl';
+      wrap.innerHTML = `<div class="pg-ctrl-label"><span>${key}</span><span class="pg-ctrl-type">${cfg.type === 'switch' ? 'bool' : cfg.type === 'seg' ? 'enum' : 'string'}</span></div>`;
+
+      if (cfg.type === 'seg') {
+        const seg = document.createElement('div');
+        seg.className = 'pg-seg';
+        cfg.options.forEach(opt => {
+          const b = document.createElement('button');
+          b.className = 'pg-seg-btn' + (pgState[key] === opt ? ' active' : '');
+          b.textContent = opt;
+          b.onclick = () => { pgState[key] = opt; renderPg(); };
+          seg.appendChild(b);
+        });
+        wrap.appendChild(seg);
+      } else if (cfg.type === 'switch') {
+        const sw = document.createElement('div');
+        sw.className = 'pg-switch';
+        sw.innerHTML = `<span style="font-size:12px;color:var(--text-muted);">${pgState[key] ? 'true' : 'false'}</span>`;
+        const tog = document.createElement('div');
+        tog.className = 'pg-sw' + (pgState[key] ? ' on' : '');
+        tog.onclick = () => { pgState[key] = !pgState[key]; renderPg(); };
+        sw.appendChild(tog);
+        wrap.appendChild(sw);
+      } else {
+        const input = document.createElement('input');
+        input.className = 'pg-text';
+        input.value = pgState[key];
+        input.oninput = (e) => { pgState[key] = e.target.value; renderPg(); };
+        wrap.appendChild(input);
+      }
+      pgControls.appendChild(wrap);
+    });
+  }
+
+  function setSrcMode(mode) {
+    pgSrcMode = mode;
+    document.querySelectorAll('.pg-src-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.src === mode);
+    });
+    if (pgCurrent && pgSpecs[pgCurrent]) {
+      renderPg();
+    } else if (pgCurrent) {
+      // No spec but we might still show source
+      const src = getSourceHTML(pgCurrent);
+      if (mode === 'source' && src) {
+        pgCode.innerHTML = src.html;
+        pgCode.classList.remove('usage');
+        pgSrcFile.textContent = src.file;
+      } else {
+        pgCode.textContent = `// ${pgCurrent} component — Install bölümünde tüm kaynak var`;
+        pgCode.classList.add('usage');
+        pgSrcFile.textContent = '';
+      }
+    }
+  }
+
+  function openPg(name) {
+    pgSrcMode = 'usage';
+    document.querySelectorAll('.pg-src-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.src === 'usage');
+    });
+    pgCurrent = name;
+
+    if (!pgSpecs[name]) {
+      // No playground spec — still show source if available
+      pgTitle.textContent = name.charAt(0).toUpperCase() + name.slice(1) + ' · Source Viewer';
+      pgPreview.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:40px;font-size:14px;">Bu component için hızlı props playground hazırlanmadı,<br>ama aşağıda tam kaynak kodunu görebilirsin.</div>';
+      pgControls.innerHTML = '<div style="color:var(--text-dim);font-size:12px;text-align:center;padding:12px;">Props paneli yok — Source tab\'ine geç.</div>';
+      const src = getSourceHTML(name);
+      if (src) {
+        pgSrcMode = 'source';
+        document.querySelectorAll('.pg-src-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.src === 'source');
+        });
+        pgCode.innerHTML = src.html;
+        pgCode.classList.remove('usage');
+        pgSrcFile.textContent = src.file;
+      } else {
+        pgCode.textContent = `// ${name} · Install bölümünden kaynak kodu görebilirsin`;
+        pgCode.classList.add('usage');
+        pgSrcFile.textContent = '';
+      }
+      pgBackdrop.classList.add('open');
+      return;
+    }
+
+    const spec = pgSpecs[name];
+    pgState = {};
+    Object.entries(spec.props).forEach(([k, c]) => pgState[k] = c.def);
+    pgTitle.textContent = spec.title;
+    pgBackdrop.classList.add('open');
+    renderPg();
+  }
+
+  // Usage / Source tab handlers
+  document.querySelectorAll('.pg-src-tab').forEach(tab => {
+    tab.addEventListener('click', () => setSrcMode(tab.dataset.src));
+  });
+
+  // Copy source/usage
+  pgSrcCopy.addEventListener('click', () => {
+    const text = pgCode.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      pgSrcCopy.classList.add('copied');
+      const orig = pgSrcCopy.innerHTML;
+      pgSrcCopy.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Kopyalandı';
+      setTimeout(() => {
+        pgSrcCopy.classList.remove('copied');
+        pgSrcCopy.innerHTML = orig;
+      }, 1500);
+    });
+  });
+
+  // Hook up clicks on showcase cards to open playground
+  document.querySelectorAll('.showcase-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Don't trigger for interactive demo buttons inside (modal opener, slider, etc.)
+      if (e.target.closest('button, input, select, .acc-item, .pag-btn, .tab, .chip-x, .star, .chk-row, .rd-row, .tooltip-wrap, .switch, .tt-wrap')) return;
+      const name = card.dataset.name;
+      if (name) openPg(name);
+    });
+  });
+
+  document.getElementById('pgClose').addEventListener('click', () => pgBackdrop.classList.remove('open'));
+  pgBackdrop.addEventListener('click', (e) => { if (e.target === pgBackdrop) pgBackdrop.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      pgBackdrop.classList.remove('open');
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+  });
+
+  /* ============ SCROLL PROGRESS BAR ============ */
+  const scrollProgress = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    const h = document.documentElement;
+    const total = h.scrollHeight - h.clientHeight;
+    const pct = total > 0 ? (h.scrollTop / total) * 100 : 0;
+    scrollProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  /* ============ BACK TO TOP ============ */
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ============ KEYBOARD SHORTCUTS OVERLAY ============ */
+  const kbdBackdrop = document.getElementById('kbdBackdrop');
+  const kbdBtn = document.getElementById('kbdBtn');
+  kbdBtn.addEventListener('click', () => kbdBackdrop.classList.add('open'));
+  kbdBackdrop.addEventListener('click', (e) => {
+    if (e.target === kbdBackdrop) kbdBackdrop.classList.remove('open');
+  });
+
+  /* ============ COMMAND PALETTE ============ */
+  const cpBackdrop = document.getElementById('cpBackdrop');
+  const cpOpenBtn = document.getElementById('cpOpenBtn');
+  const cpInput = document.getElementById('cpInput');
+  const cpList = document.getElementById('cpList');
+  let cpFocusIdx = 0;
+
+  const cpCommands = [
+    { group: 'Sections', label: 'Components', hint: 'scroll', action: () => location.hash = '#components' },
+    { group: 'Sections', label: 'Design Tokens', hint: 'scroll', action: () => location.hash = '#tokens' },
+    { group: 'Sections', label: 'Features', hint: 'scroll', action: () => location.hash = '#features' },
+    { group: 'Sections', label: 'Changelog', hint: 'scroll', action: () => location.hash = '#changelog' },
+    { group: 'Sections', label: 'FAQ', hint: 'scroll', action: () => location.hash = '#faq' },
+    { group: 'Sections', label: 'Install', hint: 'scroll', action: () => location.hash = '#install' },
+    { group: 'Actions', label: 'Toggle tema (dark/light)', hint: 'T', action: () => document.getElementById('themeToggle').click() },
+    { group: 'Actions', label: 'Theme customizer aç', hint: 'C', action: () => toggleTcPanel(true) },
+    { group: 'Actions', label: 'Klavye kısayolları', hint: '?', action: () => kbdBackdrop.classList.add('open') },
+    { group: 'Actions', label: 'Sayfanın başına dön', hint: 'Home', action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+  ];
+
+  // Add all 24 components to palette
+  const allComponents = ['button','input','card','badge','alert','avatar','tabs','switch','tooltip','modal','checkbox','radio','select','slider','progress','spinner','toast','accordion','breadcrumb','pagination','chip','rating','skeleton','divider'];
+  allComponents.forEach(name => {
+    cpCommands.push({
+      group: 'Components',
+      label: name.charAt(0).toUpperCase() + name.slice(1),
+      hint: 'playground',
+      action: () => openPg(name)
+    });
+  });
+
+  function renderCpList() {
+    const q = cpInput.value.trim().toLowerCase();
+    const filtered = cpCommands.filter(c =>
+      !q || c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+    );
+
+    if (filtered.length === 0) {
+      cpList.innerHTML = '<div class="cp-empty">Eşleşme yok — farklı bir arama dene.</div>';
+      return;
+    }
+
+    cpList.innerHTML = '';
+    let lastGroup = '';
+    filtered.forEach((cmd, i) => {
+      if (cmd.group !== lastGroup) {
+        const label = document.createElement('div');
+        label.className = 'cp-group-label';
+        label.textContent = cmd.group;
+        cpList.appendChild(label);
+        lastGroup = cmd.group;
+      }
+      const item = document.createElement('div');
+      item.className = 'cp-item' + (i === cpFocusIdx ? ' focused' : '');
+      const iconMap = {
+        'Sections': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+        'Actions': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        'Components': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+      };
+      item.innerHTML = `
+        <div class="cp-item-icon">${iconMap[cmd.group] || ''}</div>
+        <div class="cp-item-text">${cmd.label}</div>
+        <div class="cp-item-hint">${cmd.hint}</div>
+      `;
+      item.addEventListener('click', () => {
+        cmd.action();
+        cpBackdrop.classList.remove('open');
+      });
+      item.addEventListener('mouseenter', () => {
+        cpFocusIdx = i;
+        document.querySelectorAll('.cp-item').forEach((el, idx) => el.classList.toggle('focused', idx === i));
+      });
+      cpList.appendChild(item);
+    });
+  }
+
+  function openCp() {
+    cpBackdrop.classList.add('open');
+    cpInput.value = '';
+    cpFocusIdx = 0;
+    renderCpList();
+    setTimeout(() => cpInput.focus(), 50);
+  }
+
+  cpOpenBtn.addEventListener('click', openCp);
+  cpInput.addEventListener('input', () => { cpFocusIdx = 0; renderCpList(); });
+  cpBackdrop.addEventListener('click', (e) => {
+    if (e.target === cpBackdrop) cpBackdrop.classList.remove('open');
+  });
+
+  cpInput.addEventListener('keydown', (e) => {
+    const items = cpList.querySelectorAll('.cp-item');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      cpFocusIdx = (cpFocusIdx + 1) % items.length;
+      items.forEach((el, i) => el.classList.toggle('focused', i === cpFocusIdx));
+      items[cpFocusIdx]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      cpFocusIdx = (cpFocusIdx - 1 + items.length) % items.length;
+      items.forEach((el, i) => el.classList.toggle('focused', i === cpFocusIdx));
+      items[cpFocusIdx]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      items[cpFocusIdx]?.click();
+    }
+  });
+
+  /* ============ THEME CUSTOMIZER ============ */
+  const tcBtn = document.getElementById('tcBtn');
+  const tcPanel = document.getElementById('tcPanel');
+  const tcReset = document.getElementById('tcReset');
+  const tcSwatches = document.getElementById('tcSwatches');
+  const defaultPrimary = '#7C5CFF';
+  const defaultHover = '#6A4EE8';
+
+  function toggleTcPanel(force) {
+    if (typeof force === 'boolean') {
+      tcPanel.classList.toggle('open', force);
+    } else {
+      tcPanel.classList.toggle('open');
+    }
+  }
+
+  tcBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTcPanel(); });
+  document.addEventListener('click', (e) => {
+    if (!tcPanel.contains(e.target) && !tcBtn.contains(e.target)) {
+      tcPanel.classList.remove('open');
+    }
+  });
+
+  tcSwatches.querySelectorAll('.tc-swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.documentElement.style.setProperty('--primary', sw.dataset.color);
+      document.documentElement.style.setProperty('--primary-hover', sw.dataset.hover);
+      tcSwatches.querySelectorAll('.tc-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+    });
+  });
+
+  tcReset.addEventListener('click', () => {
+    document.documentElement.style.removeProperty('--primary');
+    document.documentElement.style.removeProperty('--primary-hover');
+    tcSwatches.querySelectorAll('.tc-swatch').forEach(s => {
+      s.classList.toggle('active', s.dataset.color === defaultPrimary);
+    });
+  });
+
+  /* ============ FAQ ACCORDION ============ */
+  document.querySelectorAll('#faqList .faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  /* ============ COMPONENT CARD STATS BADGES ============ */
+  const statsMap = {
+    button: { props: 5, stories: 6 },
+    input: { props: 4, stories: 4 },
+    card: { props: 3, stories: 3 },
+    badge: { props: 2, stories: 5 },
+    alert: { props: 3, stories: 4 },
+    avatar: { props: 3, stories: 5 },
+    tabs: { props: 2, stories: 3 },
+    switch: { props: 3, stories: 3 },
+    tooltip: { props: 3, stories: 4 },
+    modal: { props: 4, stories: 3 },
+    checkbox: { props: 3, stories: 4 },
+    radio: { props: 3, stories: 3 },
+    select: { props: 4, stories: 3 },
+    slider: { props: 5, stories: 4 },
+    progress: { props: 3, stories: 4 },
+    spinner: { props: 2, stories: 3 },
+    toast: { props: 4, stories: 4 },
+    accordion: { props: 3, stories: 3 },
+    breadcrumb: { props: 2, stories: 3 },
+    pagination: { props: 3, stories: 4 },
+    chip: { props: 3, stories: 4 },
+    rating: { props: 4, stories: 3 },
+    skeleton: { props: 3, stories: 3 },
+    divider: { props: 2, stories: 3 },
+  };
+
+  document.querySelectorAll('.showcase-card').forEach(card => {
+    const name = card.dataset.name;
+    const stats = statsMap[name];
+    if (!stats) return;
+    const title = card.querySelector('.showcase-info h3, .showcase-info .showcase-title, .showcase-info');
+    if (!title) return;
+    // Find the small description area so we can place badges under it
+    const info = card.querySelector('.showcase-info');
+    if (!info || info.querySelector('.card-stats')) return;
+    const bar = document.createElement('div');
+    bar.className = 'card-stats';
+    bar.innerHTML = `
+      <span class="card-stat">${stats.props} props</span>
+      <span class="card-stat">${stats.stories} stories</span>
+      <span class="card-stat a11y">♿ AA</span>
+    `;
+    info.appendChild(bar);
+  });
+
+  /* ============ MULTI-FRAMEWORK CODE (Usage tab) ============ */
+  let pgFramework = 'react';
+  const fwGenerators = {
+    button: {
+      react: (p) => `<Button variant="${p.variant}" size="${p.size}"${p.disabled?' disabled':''}>${p.label}</Button>`,
+      html:  (p) => `<button class="btn btn-${p.variant} btn-${p.size}"${p.disabled?' disabled':''}>${p.label}</button>`,
+      vue:   (p) => `<Button variant="${p.variant}" size="${p.size}"${p.disabled?' :disabled="true"':''}>${p.label}</Button>`,
+    },
+    input: {
+      react: (p) => `<Input placeholder="${p.placeholder}"${p.error?' error':''}${p.disabled?' disabled':''} />`,
+      html:  (p) => `<input class="input-field${p.error?' error':''}" placeholder="${p.placeholder}"${p.disabled?' disabled':''} />`,
+      vue:   (p) => `<Input placeholder="${p.placeholder}"${p.error?' :error="true"':''}${p.disabled?' :disabled="true"':''} />`,
+    },
+    badge: {
+      react: (p) => `<Badge variant="${p.variant}">${p.label}</Badge>`,
+      html:  (p) => `<span class="badge badge-${p.variant}">${p.label}</span>`,
+      vue:   (p) => `<Badge variant="${p.variant}">${p.label}</Badge>`,
+    },
+    alert: {
+      react: (p) => `<Alert variant="${p.variant}">${p.message}</Alert>`,
+      html:  (p) => `<div class="alert alert-${p.variant}">${p.message}</div>`,
+      vue:   (p) => `<Alert variant="${p.variant}">${p.message}</Alert>`,
+    },
+    card: {
+      react: (p) => `<Card title="${p.title}">${p.body}</Card>`,
+      html:  (p) => `<div class="card"><h4>${p.title}</h4><p>${p.body}</p></div>`,
+      vue:   (p) => `<Card title="${p.title}">${p.body}</Card>`,
+    },
+    checkbox: {
+      react: (p) => `<Checkbox ${p.checked?'checked ':''}label="${p.label}" />`,
+      html:  (p) => `<label><input type="checkbox"${p.checked?' checked':''}/> ${p.label}</label>`,
+      vue:   (p) => `<Checkbox${p.checked?' :checked="true"':''} label="${p.label}" />`,
+    },
+  };
+
+  // Override renderPg's usage generation to use pgFramework
+  const originalRenderPg = renderPg;
+  window.__lumenRenderPg = originalRenderPg;
+  renderPg = function() {
+    if (!pgCurrent) return;
+    const spec = pgSpecs[pgCurrent];
+    pgPreview.innerHTML = spec.render(pgState);
+
+    if (pgSrcMode === 'source') {
+      const src = getSourceHTML(pgCurrent);
+      if (src) {
+        pgCode.innerHTML = src.html;
+        pgCode.classList.remove('usage');
+        pgSrcFile.textContent = src.file;
+      } else {
+        pgCode.textContent = '// Kaynak kodu bulunamadı.';
+        pgSrcFile.textContent = '';
+      }
+    } else {
+      const fw = fwGenerators[pgCurrent]?.[pgFramework];
+      pgCode.textContent = fw ? fw(pgState) : spec.code(pgState);
+      pgCode.classList.add('usage');
+      pgSrcFile.textContent = `— ${pgFramework.toUpperCase()} · canlı props çıktısı`;
+    }
+
+    pgControls.innerHTML = '';
+    Object.entries(spec.props).forEach(([key, cfg]) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'pg-ctrl';
+      wrap.innerHTML = `<div class="pg-ctrl-label"><span>${key}</span><span class="pg-ctrl-type">${cfg.type === 'switch' ? 'bool' : cfg.type === 'seg' ? 'enum' : 'string'}</span></div>`;
+      if (cfg.type === 'seg') {
+        const seg = document.createElement('div');
+        seg.className = 'pg-seg';
+        cfg.options.forEach(opt => {
+          const b = document.createElement('button');
+          b.className = 'pg-seg-btn' + (pgState[key] === opt ? ' active' : '');
+          b.textContent = opt;
+          b.onclick = () => { pgState[key] = opt; renderPg(); };
+          seg.appendChild(b);
+        });
+        wrap.appendChild(seg);
+      } else if (cfg.type === 'switch') {
+        const sw = document.createElement('div');
+        sw.className = 'pg-switch';
+        sw.innerHTML = `<span style="font-size:12px;color:var(--text-muted);">${pgState[key] ? 'true' : 'false'}</span>`;
+        const tog = document.createElement('div');
+        tog.className = 'pg-sw' + (pgState[key] ? ' on' : '');
+        tog.onclick = () => { pgState[key] = !pgState[key]; renderPg(); };
+        sw.appendChild(tog);
+        wrap.appendChild(sw);
+      } else {
+        const input = document.createElement('input');
+        input.className = 'pg-text';
+        input.value = pgState[key];
+        input.oninput = (e) => { pgState[key] = e.target.value; renderPg(); };
+        wrap.appendChild(input);
+      }
+      pgControls.appendChild(wrap);
+    });
+  };
+
+  // Inject framework dropdown into pg-source-head (only shown in Usage mode)
+  const pgSrcHead = document.querySelector('.pg-source-head');
+  if (pgSrcHead) {
+    const fw = document.createElement('div');
+    fw.className = 'fw-dropdown';
+    fw.innerHTML = `
+      <button class="fw-btn" id="fwBtn">
+        <span id="fwLabel">React</span>
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="fw-menu" id="fwMenu">
+        <button class="fw-item active" data-fw="react">React</button>
+        <button class="fw-item" data-fw="html">HTML</button>
+        <button class="fw-item" data-fw="vue">Vue</button>
+      </div>
+    `;
+    // Insert after the second pg-src-tab button
+    const tabs = pgSrcHead.querySelectorAll('.pg-src-tab');
+    if (tabs.length >= 2) {
+      tabs[1].after(fw);
+    }
+
+    const fwBtn = document.getElementById('fwBtn');
+    const fwMenu = document.getElementById('fwMenu');
+    const fwLabel = document.getElementById('fwLabel');
+
+    fwBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fwMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', () => fwMenu.classList.remove('open'));
+
+    fwMenu.querySelectorAll('.fw-item').forEach(it => {
+      it.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pgFramework = it.dataset.fw;
+        fwLabel.textContent = it.textContent;
+        fwMenu.querySelectorAll('.fw-item').forEach(x => x.classList.remove('active'));
+        it.classList.add('active');
+        fwMenu.classList.remove('open');
+        if (pgCurrent && pgSrcMode === 'usage') renderPg();
+      });
+    });
+  }
+
+  /* ============ GLOBAL KEYBOARD SHORTCUTS ============ */
+  document.addEventListener('keydown', (e) => {
+    // Skip shortcuts when typing in an input
+    const typing = ['INPUT','TEXTAREA'].includes(document.activeElement?.tagName);
+
+    // Cmd+K / Ctrl+K — works even when typing elsewhere
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cpBackdrop.classList.contains('open')) {
+        cpBackdrop.classList.remove('open');
+      } else {
+        openCp();
+      }
+      return;
+    }
+
+    if (typing) return;
+
+    if (e.key === '?') {
+      e.preventDefault();
+      kbdBackdrop.classList.toggle('open');
+    } else if (e.key === '/') {
+      e.preventDefault();
+      const searchInput = document.getElementById('componentSearch');
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else if (e.key.toLowerCase() === 't') {
+      e.preventDefault();
+      document.getElementById('themeToggle').click();
+    } else if (e.key.toLowerCase() === 'c') {
+      e.preventDefault();
+      toggleTcPanel();
+    } else if (e.key === 'Escape') {
+      cpBackdrop.classList.remove('open');
+      kbdBackdrop.classList.remove('open');
+      tcPanel.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>

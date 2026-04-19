@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen UI — Interactive Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root[data-theme="dark"] {
+    --bg: #0A0B0F;
+    --bg-panel: #12141A;
+    --bg-card: #181B23;
+    --bg-hover: #1F232D;
+    --bg-input: #0F1115;
+    --border: #272B36;
+    --border-strong: #363B48;
+    --text: #EDEEF2;
+    --text-muted: #9BA1AE;
+    --text-dim: #5C6271;
+    --primary: #7C5CFF;
+    --primary-hover: #9178FF;
+    --accent: #FF6B9D;
+    --success: #2DD4BF;
+    --warning: #FBBF24;
+    --danger: #F87171;
+    --info: #60A5FA;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #F8F9FB;
+    --bg-panel: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-hover: #F0F1F5;
+    --bg-input: #F4F5F9;
+    --border: #E4E6EC;
+    --border-strong: #CFD2DA;
+    --text: #0F1115;
+    --text-muted: #5C6270;
+    --text-dim: #9BA1AE;
+    --primary: #6B47FF;
+    --primary-hover: #5437E8;
+    --accent: #FF5A8A;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --info: #3B82F6;
+  }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  button, input, select, textarea { font-family: inherit; }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    height: 56px;
+    flex-shrink: 0;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 20px;
+  }
+
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 13px; font-weight: 800;
+  }
+  .logo-text { font-size: 15px; letter-spacing: -0.3px; }
+  .logo-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: var(--bg-hover);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .topbar-spacer { flex: 1; }
+
+  .top-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .top-btn:hover { background: var(--bg-hover); color: var(--text); border-color: var(--border-strong); }
+
+  .icon-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { background: var(--bg-hover); color: var(--text); }
+
+  /* ============ LAYOUT ============ */
+  .app {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    min-height: 0;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 14px 10px;
+  }
+
+  .sidebar-section { margin-bottom: 18px; }
+
+  .sidebar-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    padding: 0 10px 8px;
+  }
+
+  .search {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--primary); }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.12s;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-weight: 500;
+  }
+  .nav-item:hover { background: var(--bg-hover); color: var(--text); }
+  .nav-item.active {
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+  }
+  .nav-item .dot-icon {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .nav-item.active .dot-icon { background: var(--primary); }
+
+  /* ============ MAIN / PREVIEW ============ */
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  .main-header {
+    padding: 20px 28px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .main-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .main-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .tabs-bar {
+    display: flex;
+    gap: 2px;
+    padding: 0 28px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-panel);
+  }
+
+  .viewtab {
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .viewtab.active { color: var(--text); border-bottom-color: var(--primary); }
+  .viewtab:hover { color: var(--text); }
+
+  .preview-wrap {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+  }
+
+  .preview {
+    min-height: 100%;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(var(--bg) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--bg) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--bg-panel);
+  }
+
+  :root[data-theme="light"] .preview {
+    background:
+      radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 20px 20px,
+      var(--bg-panel);
+  }
+
+  .preview-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ============ CODE PANEL ============ */
+  .code-panel {
+    background: var(--bg-input);
+    border-top: 1px solid var(--border);
+    max-height: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .code-head {
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .code-head .file {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .code-head .spacer { flex: 1; }
+  .copy-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  .copy-btn:hover { color: var(--text); background: var(--bg-hover); }
+
+  pre {
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow: auto;
+    flex: 1;
+  }
+
+  .tk-key { color: var(--accent); }
+  .tk-str { color: var(--success); }
+  .tk-tag { color: var(--info); }
+  .tk-attr { color: var(--warning); }
+  .tk-cmt { color: var(--text-dim); font-style: italic; }
+
+  /* ============ CONTROLS PANEL ============ */
+  .controls {
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px 18px;
+  }
+
+  .controls-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .controls-title::before {
+    content: '';
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--success);
+  }
+
+  .control {
+    margin-bottom: 16px;
+  }
+
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .control-type {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    font-weight: 500;
+    background: var(--bg-input);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .control-input {
+    width: 100%;
+    padding: 7px 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+  }
+  .control-input:focus { border-color: var(--primary); }
+
+  .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 2px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+  }
+  .seg-btn {
+    padding: 5px 8px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--bg-card);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .switch-ctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .switch {
+    position: relative;
+    width: 36px; height: 20px;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .switch.on { background: var(--primary); }
+  .switch.on::after { transform: translateX(16px); }
+
+  /* ============ COMPONENTS (stage) ============ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-secondary { background: var(--bg-card); color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); }
+  .btn-ghost { background: transparent; color: var(--text); }
+  .btn-ghost:hover:not(:disabled) { background: var(--bg-hover); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover:not(:disabled) { opacity: 0.9; }
+  .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
+  .btn-lg { padding: 13px 24px; font-size: 15px; }
+
+  .spin {
+    width: 14px; height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* input */
+  .in-field {
+    padding: 10px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    min-width: 260px;
+    outline: none;
+    transition: all 0.15s;
+  }
+  .in-field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+  .in-field.error { border-color: var(--danger); }
+  .in-field:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* badge */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+  }
+  .badge-primary { background: color-mix(in srgb, var(--primary) 18%, transparent); color: var(--primary); }
+  .badge-success { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
+  .badge-warning { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); }
+  .badge-danger  { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+  .badge-info    { background: color-mix(in srgb, var(--info) 18%, transparent); color: var(--info); }
+  .badge-solid-primary { background: var(--primary); color: white; }
+
+  /* alert */
+  .alert {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 380px;
+  }
+  .alert-success { background: color-mix(in srgb, var(--success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
+  .alert-warning { background: color-mix(in srgb, var(--warning) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent); }
+  .alert-danger  { background: color-mix(in srgb, var(--danger) 12%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
+  .alert-info    { background: color-mix(in srgb, var(--info) 12%, transparent); border: 1px solid color-mix(in srgb, var(--info) 30%, transparent); }
+
+  /* card */
+  .mini-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    width: 280px;
+  }
+  .mini-card-img {
+    height: 100px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    margin-bottom: 14px;
+  }
+  .mini-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .mini-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .mini-card.elevated { box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .mini-card.outline { background: transparent; }
+
+  /* avatar */
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white; font-weight: 700; font-size: 14px;
+  }
+  .avatar.sq { border-radius: 10px; }
+  .avatar.sm { width: 30px; height: 30px; font-size: 11px; }
+  .avatar.lg { width: 64px; height: 64px; font-size: 20px; }
+
+  /* checkbox */
+  .check-wrap { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    color: white;
+  }
+  .check-box.checked { background: var(--primary); border-color: var(--primary); }
+  .check-box.checked svg { display: block; }
+  .check-box svg { display: none; }
+
+  /* radio */
+  .radio-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .radio-box.checked { border-color: var(--primary); }
+  .radio-box.checked::after {
+    content: '';
+    position: absolute; top: 3px; left: 3px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--primary);
+  }
+
+  /* progress */
+  .progress {
+    width: 320px;
+    height: 8px;
+    background: var(--bg-input);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    transition: width 0.3s;
+  }
+
+  /* spinner */
+  .loader {
+    width: 40px; height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .loader-sm { width: 20px; height: 20px; border-width: 2px; }
+  .loader-lg { width: 56px; height: 56px; border-width: 4px; }
+
+  /* switch (standalone component) */
+  .sw-big {
+    position: relative;
+    width: 48px; height: 26px;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .sw-big::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .sw-big.on { background: var(--primary); }
+  .sw-big.on::after { transform: translateX(22px); }
+
+  /* tooltip */
+  .tt-wrap { position: relative; display: inline-block; }
+  .tt-bubble {
+    position: absolute;
+    background: var(--text);
+    color: var(--bg);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 10;
+  }
+  .tt-bubble::after {
+    content: '';
+    position: absolute;
+    border: 5px solid transparent;
+  }
+  .tt-top { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+  .tt-top::after { top: 100%; left: 50%; transform: translateX(-50%); border-top-color: var(--text); }
+  .tt-bottom { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+  .tt-bottom::after { bottom: 100%; left: 50%; transform: translateX(-50%); border-bottom-color: var(--text); }
+  .tt-left { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+  .tt-left::after { left: 100%; top: 50%; transform: translateY(-50%); border-left-color: var(--text); }
+  .tt-right { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+  .tt-right::after { right: 100%; top: 50%; transform: translateY(-50%); border-right-color: var(--text); }
+
+  /* accordion */
+  .acc {
+    width: 360px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .acc-item { border-bottom: 1px solid var(--border); }
+  .acc-item:last-child { border-bottom: none; }
+  .acc-head {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .acc-head svg { transition: transform 0.2s; color: var(--text-muted); }
+  .acc-item.open .acc-head svg { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .acc-item.open .acc-body { max-height: 120px; }
+  .acc-body-inner { padding: 0 16px 14px; }
+
+  /* tabs */
+  .tabs-c {
+    display: flex;
+    gap: 3px;
+    background: var(--bg-input);
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .tab-c {
+    padding: 7px 14px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tab-c.active { background: var(--bg-card); color: var(--text); }
+
+  /* breadcrumb */
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .crumb a { color: var(--text-muted); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  .crumb span.sep { color: var(--text-dim); }
+  .crumb span.current { color: var(--text); font-weight: 600; }
+
+  /* pagination */
+  .pag { display: flex; gap: 4px; }
+  .pag-btn {
+    min-width: 32px; height: 32px;
+    border-radius: 7px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .pag-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .pag-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* slider */
+  .slider-c {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .slider-c input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--bg-input);
+    border-radius: 999px;
+    outline: none;
+  }
+  .slider-c input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(124, 92, 255, 0.4);
+  }
+  .slider-value {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* select */
+  .sel {
+    padding: 9px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    min-width: 200px;
+    outline: none;
+  }
+  .sel:focus { border-color: var(--primary); }
+
+  /* toast */
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    min-width: 280px;
+    font-size: 13px;
+  }
+  .toast-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .toast-icon.success { background: var(--success); }
+  .toast-icon.danger { background: var(--danger); }
+  .toast-icon.info { background: var(--info); }
+
+  /* modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 420px;
+    width: 90%;
+  }
+  .modal-box h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .modal-box p { color: var(--text-muted); margin-bottom: 20px; font-size: 14px; }
+
+  /* empty preview */
+  .preview-empty {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* responsive: hide side panels on small screens */
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 200px 1fr 280px; }
+  }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar, .controls { display: none; }
+  }
+
+  /* scrollbars */
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+  /* toast notification (top) */
+  .toast-float {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    transform: translateY(-10px);
+  }
+  .toast-float.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark">L</div>
+    <span class="logo-text">Lumen UI</span>
+    <span class="logo-badge">v1.0</span>
+  </div>
+  <div class="topbar-spacer"></div>
+  <button class="top-btn" id="copyUrlBtn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    Paylaş
+  </button>
+  <button class="top-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    18 Components
+  </button>
+  <button class="icon-btn" id="themeToggle" aria-label="Theme">
+    <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</div>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <input type="text" class="search" placeholder="Component ara..." id="searchInput" />
+    <div class="sidebar-section">
+      <div class="sidebar-title">Form & Input</div>
+      <div id="groupForm"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Feedback</div>
+      <div id="groupFeedback"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Display</div>
+      <div id="groupDisplay"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navigation</div>
+      <div id="groupNav"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-header">
+      <h2 id="cmpTitle">Button</h2>
+      <p id="cmpDesc">Interactive button component with multiple variants.</p>
+    </div>
+    <div class="tabs-bar">
+      <button class="viewtab active"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg>Preview</button>
+      <button class="viewtab"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</button>
+      <button class="viewtab"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Docs</button>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview">
+        <div class="preview-inner" id="stage"></div>
+      </div>
+    </div>
+    <div class="code-panel">
+      <div class="code-head">
+        <span>JSX</span>
+        <span class="file" id="codeFile">Button.tsx</span>
+        <div class="spacer"></div>
+        <button class="copy-btn" id="copyCode">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copyCodeText">Copy</span>
+        </button>
+      </div>
+      <pre id="codeBlock"></pre>
+    </div>
+  </main>
+
+  <aside class="controls">
+    <div class="controls-title">Controls</div>
+    <div id="controlList"></div>
+  </aside>
+
+</div>
+
+<!-- floating modal (used by modal component) -->
+<div class="modal-backdrop" id="demoModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Bileşeni sil?</h3>
+    <p id="modalDesc">Bu işlem geri alınamaz. Emin misin?</p>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-secondary btn-sm" id="modalCancel">Vazgeç</button>
+      <button class="btn btn-danger btn-sm" id="modalConfirm">Evet, sil</button>
+    </div>
+  </div>
+</div>
+
+<!-- toast float -->
+<div class="toast-float" id="toastFloat">
+  <div class="toast">
+    <div class="toast-icon success">✓</div>
+    <div><strong>Kopyalandı!</strong> <span style="color: var(--text-muted);">Kod panoya alındı.</span></div>
+  </div>
+</div>
+
+<script>
+/* ========== COMPONENT REGISTRY ========== */
+const components = {
+  button: {
+    group: 'form', name: 'Button', desc: 'Interactive button component with multiple variants.',
+    file: 'Button.tsx',
+    props: {
+      variant: { type: 'seg', options: ['primary','secondary','ghost','danger','outline'], default: 'primary' },
+      size: { type: 'seg', options: ['sm','md','lg'], default: 'md' },
+      label: { type: 'text', default: 'Click me' },
+      loading: { type: 'switch', default: false },
+      disabled: { type: 'switch', default: false },
+    },
+    render: (p) => {
+      const sizeCls = p.size === 'md' ? '' : ` btn-${p.size}`;
+      const content = p.loading ? `<span class="spin"></span> Loading...` : p.label;
+      return `<button class="btn btn-${p.variant}${sizeCls}" ${p.disabled ? 'disabled' : ''}>${content}</button>`;
+    },
+    code: (p) => `<Button
+  variant="${p.variant}"
+  size="${p.size}"${p.loading ? '\n  loading' : ''}${p.disabled ? '\n  disabled' : ''}
+>
+  ${p.label}
+</Button>`
+  },
+
+  input: {
+    group: 'form', name: 'Input', desc: 'Text input with states and sizes.',
+    file: 'Input.tsx',
+    props: {
+      placeholder: { type: 'text', default: 'E-posta girin...' },
+      value: { type: 'text', default: '' },
+      type: { type: 'seg', options: ['text','email','password'], default: 'text' },
+      error: { type: 'switch', default: false },
+      disabled: { type: 'switch', default: false },
+    },
+    render: (p) => `<input class="in-field ${p.error ? 'error' : ''}" type="${p.type}" placeholder="${p.placeholder}" value="${p.value}" ${p.disabled ? 'disabled' : ''} />`,
+    code: (p) => `<Input
+  type="${p.type}"
+  placeholder="${p.placeholder}"${p.error ? '\n  error' : ''}${p.disabled ? '\n  disabled' : ''}
+/>`
+  },
+
+  select: {
+    group: 'form', name: 'Select', desc: 'Dropdown selection component.',
+    file: 'Select.tsx',
+    props: {
+      disabled: { type: 'switch', default: false }
+    },
+    render: (p) => `<select class="sel" ${p.disabled ? 'disabled' : ''}>
+      <option>Türkiye</option><option>Almanya</option><option>Japonya</option><option>ABD</option>
+    </select>`,
+    code: (p) => `<Select ${p.disabled ? 'disabled ' : ''}options={countries} />`
+  },
+
+  checkbox: {
+    group: 'form', name: 'Checkbox', desc: 'Selectable checkbox.',
+    file: 'Checkbox.tsx',
+    props: {
+      label: { type: 'text', default: 'Şartları kabul ediyorum' },
+      checked: { type: 'switch', default: true },
+    },
+    render: (p) => `<label class="check-wrap">
+      <span class="check-box ${p.checked ? 'checked' : ''}">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </span>
+      <span style="font-size:13px;">${p.label}</span>
+    </label>`,
+    code: (p) => `<Checkbox ${p.checked ? 'checked ' : ''}label="${p.label}" />`
+  },
+
+  radio: {
+    group: 'form', name: 'Radio Group', desc: 'Single choice radio buttons.',
+    file: 'Radio.tsx',
+    props: {
+      selected: { type: 'seg', options: ['a','b','c'], default: 'b' }
+    },
+    render: (p) => `<div style="display:flex; flex-direction:column; gap:10px;">
+      ${['a','b','c'].map(v => `<label class="check-wrap">
+        <span class="radio-box ${p.selected === v ? 'checked' : ''}"></span>
+        <span style="font-size:13px;">Seçenek ${v.toUpperCase()}</span>
+      </label>`).join('')}
+    </div>`,
+    code: (p) => `<RadioGroup value="${p.selected}">
+  <Radio value="a">Seçenek A</Radio>
+  <Radio value="b">Seçenek B</Radio>
+  <Radio value="c">Seçenek C</Radio>
+</RadioGroup>`
+  },
+
+  slider: {
+    group: 'form', name: 'Slider', desc: 'Range slider for numeric values.',
+    file: 'Slider.tsx',
+    props: {
+      value: { type: 'text', default: '50' },
+      max: { type: 'text', default: '100' },
+    },
+    render: (p) => `<div class="slider-c">
+      <input type="range" min="0" max="${p.max}" value="${p.value}" oninput="document.getElementById('slVal').textContent=this.value" />
+      <div class="slider-value">Değer: <span id="slVal">${p.value}</span></div>
+    </div>`,
+    code: (p) => `<Slider min={0} max={${p.max}} value={${p.value}} onChange={...} />`
+  },
+
+  switch: {
+    group: 'form', name: 'Switch', desc: 'On/off toggle switch.',
+    file: 'Switch.tsx',
+    props: {
+      checked: { type: 'switch', default: true },
+      label: { type: 'text', default: 'Bildirimler' },
+    },
+    render: (p) => `<div style="display:flex; align-items:center; gap:14px;">
+      <div class="sw-big ${p.checked ? 'on' : ''}" onclick="this.classList.toggle('on')"></div>
+      <span style="font-size:14px; color:var(--text-muted);">${p.label}</span>
+    </div>`,
+    code: (p) => `<Switch ${p.checked ? 'checked ' : ''}label="${p.label}" />`
+  },
+
+  /* FEEDBACK */
+  alert: {
+    group: 'feedback', name: 'Alert', desc: 'Contextual feedback message.',
+    file: 'Alert.tsx',
+    props: {
+      variant: { type: 'seg', options: ['success','warning','danger','info'], default: 'success' },
+      title: { type: 'text', default: 'Başarılı!' },
+      message: { type: 'text', default: 'Değişiklikler kaydedildi.' },
+    },
+    render: (p) => {
+      const icons = { success: '✓', warning: '⚠', danger: '✕', info: 'i' };
+      return `<div class="alert alert-${p.variant}">
+        <span style="font-weight:700;">${icons[p.variant]}</span>
+        <div><strong>${p.title}</strong><div style="color:var(--text-muted); margin-top:2px;">${p.message}</div></div>
+      </div>`;
+    },
+    code: (p) => `<Alert variant="${p.variant}" title="${p.title}">
+  ${p.message}
+</Alert>`
+  },
+
+  toast: {
+    group: 'feedback', name: 'Toast', desc: 'Temporary notification.',
+    file: 'Toast.tsx',
+    props: {
+      variant: { type: 'seg', options: ['success','danger','info'], default: 'success' },
+      message: { type: 'text', default: 'Dosya yüklendi.' },
+    },
+    render: (p) => {
+      const titles = { success: 'Başarılı', danger: 'Hata', info: 'Bilgi' };
+      const icons = { success: '✓', danger: '✕', info: 'i' };
+      return `<div class="toast">
+        <div class="toast-icon ${p.variant}">${icons[p.variant]}</div>
+        <div><strong>${titles[p.variant]}</strong><div style="color:var(--text-muted);">${p.message}</div></div>
+      </div>`;
+    },
+    code: (p) => `toast.${p.variant}("${p.message}")`
+  },
+
+  progress: {
+    group: 'feedback', name: 'Progress', desc: 'Progress bar indicator.',
+    file: 'Progress.tsx',
+    props: {
+      value: { type: 'text', default: '65' },
+    },
+    render: (p) => `<div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+      <div class="progress"><div class="progress-bar" style="width:${p.value}%"></div></div>
+      <div style="font-size:12px; color:var(--text-muted); font-family:'JetBrains Mono',monospace;">${p.value}%</div>
+    </div>`,
+    code: (p) => `<Progress value={${p.value}} max={100} />`
+  },
+
+  spinner: {
+    group: 'feedback', name: 'Spinner', desc: 'Loading indicator.',
+    file: 'Spinner.tsx',
+    props: {
+      size: { type: 'seg', options: ['sm','md','lg'], default: 'md' },
+    },
+    render: (p) => `<div class="loader ${p.size === 'md' ? '' : 'loader-' + p.size}"></div>`,
+    code: (p) => `<Spinner size="${p.size}" />`
+  },
+
+  tooltip: {
+    group: 'feedback', name: 'Tooltip', desc: 'Hover hint positioning.',
+    file: 'Tooltip.tsx',
+    props: {
+      position: { type: 'seg', options: ['top','bottom','left','right'], default: 'top' },
+      text: { type: 'text', default: 'Üzerine geldin 👋' },
+    },
+    render: (p) => `<div class="tt-wrap" style="margin:40px;">
+      <div class="tt-bubble tt-${p.position}">${p.text}</div>
+      <button class="btn btn-secondary">Hover me</button>
+    </div>`,
+    code: (p) => `<Tooltip content="${p.text}" placement="${p.position}">
+  <Button>Hover me</Button>
+</Tooltip>`
+  },
+
+  /* DISPLAY */
+  badge: {
+    group: 'display', name: 'Badge', desc: 'Small status indicator.',
+    file: 'Badge.tsx',
+    props: {
+      variant: { type: 'seg', options: ['primary','success','warning','danger','info'], default: 'primary' },
+      label: { type: 'text', default: 'New' },
+    },
+    render: (p) => `<span class="badge badge-${p.variant}">${p.label}</span>`,
+    code: (p) => `<Badge variant="${p.variant}">${p.label}</Badge>`
+  },
+
+  card: {
+    group: 'display', name: 'Card', desc: 'Content container with variants.',
+    file: 'Card.tsx',
+    props: {
+      variant: { type: 'seg', options: ['default','elevated','outline'], default: 'default' },
+      title: { type: 'text', default: 'Yeni Özellik' },
+      desc: { type: 'text', default: 'Design tokens artık dark mode ile senkron.' },
+    },
+    render: (p) => `<div class="mini-card ${p.variant !== 'default' ? p.variant : ''}">
+      <div class="mini-card-img"></div>
+      <h4>${p.title}</h4>
+      <p>${p.desc}</p>
+    </div>`,
+    code: (p) => `<Card variant="${p.variant}" title="${p.title}">
+  ${p.desc}
+</Card>`
+  },
+
+  avatar: {
+    group: 'display', name: 'Avatar', desc: 'User profile picture.',
+    file: 'Avatar.tsx',
+    props: {
+      size: { type: 'seg', options: ['sm','md','lg'], default: 'md' },
+      shape: { type: 'seg', options: ['circle','square'], default: 'circle' },
+      initials: { type: 'text', default: 'OK' },
+    },
+    render: (p) => {
+      const sizeCls = p.size === 'md' ? '' : ' ' + p.size;
+      const shapeCls = p.shape === 'square' ? ' sq' : '';
+      return `<div class="avatar${sizeCls}${shapeCls}">${p.initials}</div>`;
+    },
+    code: (p) => `<Avatar size="${p.size}" shape="${p.shape}" initials="${p.initials}" />`
+  },
+
+  /* NAVIGATION */
+  tabs: {
+    group: 'nav', name: 'Tabs', desc: 'Tabbed navigation.',
+    file: 'Tabs.tsx',
+    props: {
+      active: { type: 'seg', options: ['1','2','3'], default: '1' },
+    },
+    render: (p) => `<div class="tabs-c">
+      ${['Genel','Stil','Kod'].map((l,i) => `<button class="tab-c ${p.active == (i+1) ? 'active' : ''}">${l}</button>`).join('')}
+    </div>`,
+    code: (p) => `<Tabs defaultValue="${p.active}">
+  <Tab value="1">Genel</Tab>
+  <Tab value="2">Stil</Tab>
+  <Tab value="3">Kod</Tab>
+</Tabs>`
+  },
+
+  accordion: {
+    group: 'nav', name: 'Accordion', desc: 'Collapsible content panels.',
+    file: 'Accordion.tsx',
+    props: {
+      openFirst: { type: 'switch', default: true },
+    },
+    render: (p) => `<div class="acc">
+      ${[
+        ['Design system nedir?','Design system, ekibin ortak kullandığı UI component kütüphanesidir.'],
+        ['Storybook ne işe yarar?','Component\\'leri izole ortamda geliştirmeni ve dokümante etmeni sağlar.'],
+        ['Tema değiştirme nasıl çalışır?','CSS değişkenleri üzerinden dark/light mod değişir.'],
+      ].map((item, i) => `<div class="acc-item ${p.openFirst && i === 0 ? 'open' : ''}" onclick="this.classList.toggle('open')">
+        <div class="acc-head"><span>${item[0]}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="acc-body"><div class="acc-body-inner">${item[1]}</div></div>
+      </div>`).join('')}
+    </div>`,
+    code: (p) => `<Accordion ${p.openFirst ? 'defaultOpen={0}' : ''}>
+  <AccordionItem title="Design system nedir?">...</AccordionItem>
+</Accordion>`
+  },
+
+  breadcrumb: {
+    group: 'nav', name: 'Breadcrumb', desc: 'Navigation trail.',
+    file: 'Breadcrumb.tsx',
+    props: {},
+    render: () => `<div class="crumb">
+      <a href="#">Anasayfa</a><span class="sep">/</span>
+      <a href="#">Components</a><span class="sep">/</span>
+      <a href="#">Forms</a><span class="sep">/</span>
+      <span class="current">Button</span>
+    </div>`,
+    code: () => `<Breadcrumb>
+  <BreadcrumbItem href="/">Anasayfa</BreadcrumbItem>
+  <BreadcrumbItem href="/components">Components</BreadcrumbItem>
+  <BreadcrumbItem>Button</BreadcrumbItem>
+</Breadcrumb>`
+  },
+
+  pagination: {
+    group: 'nav', name: 'Pagination', desc: 'Page navigation control.',
+    file: 'Pagination.tsx',
+    props: {
+      page: { type: 'seg', options: ['1','2','3','4','5'], default: '2' },
+    },
+    render: (p) => `<div class="pag">
+      <button class="pag-btn">‹</button>
+      ${['1','2','3','4','5'].map(n => `<button class="pag-btn ${p.page === n ? 'active' : ''}">${n}</button>`).join('')}
+      <button class="pag-btn">›</button>
+    </div>`,
+    code: (p) => `<Pagination total={5} current={${p.page}} onChange={...} />`
+  },
+
+  modal: {
+    group: 'feedback', name: 'Modal', desc: 'Dialog window overlay.',
+    file: 'Modal.tsx',
+    props: {
+      title: { type: 'text', default: 'Bileşeni sil?' },
+      description: { type: 'text', default: 'Bu işlem geri alınamaz. Emin misin?' },
+    },
+    render: (p) => `<button class="btn btn-primary" onclick="openModal('${p.title.replace(/'/g,"\\'")}', '${p.description.replace(/'/g,"\\'")}')">Modal'ı Aç</button>`,
+    code: (p) => `<Modal title="${p.title}">
+  ${p.description}
+</Modal>`
+  },
+};
+
+const groupLabels = { form: 'Form & Input', feedback: 'Feedback', display: 'Display', nav: 'Navigation' };
+const groupTargets = { form: 'groupForm', feedback: 'groupFeedback', display: 'groupDisplay', nav: 'groupNav' };
+
+/* ========== BUILD SIDEBAR ========== */
+let currentKey = 'button';
+const state = {}; // holds current prop values for each component
+
+function buildSidebar() {
+  Object.keys(components).forEach(key => {
+    const c = components[key];
+    const target = document.getElementById(groupTargets[c.group]);
+    const btn = document.createElement('button');
+    btn.className = 'nav-item' + (key === currentKey ? ' active' : '');
+    btn.dataset.key = key;
+    btn.innerHTML = `<span class="dot-icon"></span>${c.name}`;
+    btn.addEventListener('click', () => selectComponent(key));
+    target.appendChild(btn);
+  });
+}
+
+function selectComponent(key) {
+  currentKey = key;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.key === key));
+  if (!state[key]) {
+    state[key] = {};
+    Object.entries(components[key].props).forEach(([prop, cfg]) => state[key][prop] = cfg.default);
+  }
+  renderAll();
+}
+
+function renderAll() {
+  const c = components[currentKey];
+  const props = state[currentKey] || {};
+  document.getElementById('cmpTitle').textContent = c.name;
+  document.getElementById('cmpDesc').textContent = c.desc;
+  document.getElementById('codeFile').textContent = c.file;
+  document.getElementById('stage').innerHTML = c.render(props);
+  document.getElementById('codeBlock').innerHTML = highlightJSX(c.code(props));
+  buildControls();
+}
+
+/* ========== CONTROLS ========== */
+function buildControls() {
+  const c = components[currentKey];
+  const list = document.getElementById('controlList');
+  list.innerHTML = '';
+
+  const propKeys = Object.keys(c.props);
+  if (propKeys.length === 0) {
+    list.innerHTML = `<div style="color:var(--text-dim); font-size:12px; text-align:center; padding:20px 0;">Bu component için prop yok.</div>`;
+    return;
+  }
+
+  propKeys.forEach(prop => {
+    const cfg = c.props[prop];
+    const val = state[currentKey][prop];
+    const wrap = document.createElement('div');
+    wrap.className = 'control';
+
+    const label = document.createElement('div');
+    label.className = 'control-label';
+    label.innerHTML = `<span>${prop}</span><span class="control-type">${cfg.type === 'seg' ? 'enum' : cfg.type === 'switch' ? 'bool' : 'string'}</span>`;
+    wrap.appendChild(label);
+
+    if (cfg.type === 'seg') {
+      const seg = document.createElement('div');
+      seg.className = 'seg';
+      cfg.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'seg-btn' + (val === opt ? ' active' : '');
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          state[currentKey][prop] = opt;
+          renderAll();
+        });
+        seg.appendChild(b);
+      });
+      wrap.appendChild(seg);
+    } else if (cfg.type === 'switch') {
+      const ctrl = document.createElement('div');
+      ctrl.className = 'switch-ctrl';
+      ctrl.innerHTML = `<span style="color:var(--text-muted); font-size:12px;">${val ? 'true' : 'false'}</span>`;
+      const sw = document.createElement('div');
+      sw.className = 'switch' + (val ? ' on' : '');
+      sw.addEventListener('click', () => {
+        state[currentKey][prop] = !state[currentKey][prop];
+        renderAll();
+      });
+      ctrl.appendChild(sw);
+      wrap.appendChild(ctrl);
+    } else {
+      const input = document.createElement('input');
+      input.className = 'control-input';
+      input.value = val;
+      input.addEventListener('input', e => {
+        state[currentKey][prop] = e.target.value;
+        renderAll();
+      });
+      wrap.appendChild(input);
+    }
+
+    list.appendChild(wrap);
+  });
+}
+
+/* ========== CODE HIGHLIGHT ========== */
+function highlightJSX(code) {
+  return code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/(&lt;\/?)([A-Z][\w]*)/g, '$1<span class="tk-tag">$2</span>')
+    .replace(/(\w+)=(".*?")/g, '<span class="tk-attr">$1</span>=<span class="tk-str">$2</span>')
+    .replace(/(\w+)=(\{[^}]*\})/g, '<span class="tk-attr">$1</span>=<span class="tk-key">$2</span>')
+    .replace(/^(\s+)(\w+)$/gm, '$1<span class="tk-attr">$2</span>');
+}
+
+/* ========== THEME ========== */
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('iconSun').style.display = next === 'dark' ? 'block' : 'none';
+  document.getElementById('iconMoon').style.display = next === 'light' ? 'block' : 'none';
+});
+
+/* ========== SEARCH ========== */
+document.getElementById('searchInput').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.nav-item').forEach(el => {
+    const match = el.textContent.toLowerCase().includes(q);
+    el.style.display = match ? 'flex' : 'none';
+  });
+});
+
+/* ========== COPY ========== */
+document.getElementById('copyCode').addEventListener('click', () => {
+  const code = components[currentKey].code(state[currentKey] || {});
+  navigator.clipboard.writeText(code).then(() => {
+    const txt = document.getElementById('copyCodeText');
+    txt.textContent = 'Copied!';
+    showToast();
+    setTimeout(() => txt.textContent = 'Copy', 1500);
+  });
+});
+
+document.getElementById('copyUrlBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText(window.location.href);
+  showToast();
+});
+
+function showToast() {
+  const t = document.getElementById('toastFloat');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+/* ========== MODAL ========== */
+const modal = document.getElementById('demoModal');
+window.openModal = (title, desc) => {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDesc').textContent = desc;
+  modal.classList.add('open');
+};
+document.getElementById('modalCancel').addEventListener('click', () => modal.classList.remove('open'));
+document.getElementById('modalConfirm').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+/* ========== INIT ========== */
+buildSidebar();
+// initialize all props
+Object.keys(components).forEach(key => {
+  state[key] = {};
+  Object.entries(components[key].props).forEach(([prop, cfg]) => state[key][prop] = cfg.default);
+});
+renderAll();
+</script>
+
+</body>
+</html>
